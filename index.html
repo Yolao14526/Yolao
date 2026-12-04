@@ -6,6 +6,7 @@
   <title>Yolao — Accueil streaming</title>
   <meta name="description" content="Yolao : une expérience streaming pour regarder les dernières vidéos, Shorts et rediffusions.">
   <meta name="theme-color" content="#090909">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yolao — Accueil streaming">
   <meta property="og:description" content="Retrouve les dernières vidéos, Shorts et rediffusions de Yolao.">
@@ -1039,6 +1040,128 @@ main { width:100%; margin:0; padding:0 clamp(20px,5vw,72px) 50px; }
 .stream-section{padding:0 0 42px}.stream-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px}.stream-head h2{margin-bottom:14px}.stream-hint{color:#aaa;font-size:.78rem}.stream-row{padding-bottom:12px}.stream-card-tools{position:absolute;right:8px;bottom:8px;z-index:4}.stream-list-btn{border:0;border-radius:4px;padding:7px 9px;background:rgba(18,18,18,.9);color:#fff;font:700 .73rem/1 inherit;cursor:pointer;opacity:0;transition:opacity .18s,background .18s}.card:hover .stream-list-btn,.stream-list-btn:focus-visible,.stream-list-btn.on{opacity:1}.stream-list-btn.on{background:#e50914}.stream-progress{position:absolute;right:0;bottom:0;left:0;height:4px;background:linear-gradient(90deg,#e50914 var(--p),rgba(255,255,255,.28) var(--p));z-index:4}.stream-live{display:grid;grid-template-columns:minmax(250px,.7fr) 1.3fr;gap:22px;align-items:stretch;margin:0 0 42px;padding:26px;border-radius:8px;background:linear-gradient(115deg,#311012,#181818 55%,#101010);overflow:hidden}.live-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.live-copy h2{margin:8px 0}.live-copy p{max-width:420px;color:#ddd}.live-state{font-size:.76rem;font-weight:800;letter-spacing:.08em;color:#aaa}.live-state.on{color:#ff4951}.live-replays{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:9px;overflow-x:auto}.live-replays .card{min-width:0}.stream-programme{padding:25px 28px;margin-bottom:40px;border-left:4px solid #e50914;border-radius:5px;background:#171717}.stream-programme>span{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#e50914}.stream-programme h2{margin:7px 0}.stream-programme p{margin:0 0 9px;color:#bbb}.stream-top10 .card::before{counter-increment:streamtop;content:counter(streamtop,decimal-leading-zero);position:absolute;z-index:5;left:8px;bottom:42px;color:#fff;font-weight:900;font-size:2.4rem;line-height:1;text-shadow:0 2px 12px #000}.stream-top10 .stream-row{counter-reset:streamtop}.tv-overlay{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)}.tv-box,.stream-picker{position:relative;width:min(760px,100%);padding:28px;border:1px solid #363636;border-radius:8px;background:#111;box-shadow:0 28px 100px rgba(0,0,0,.7)}.tv-box{display:grid;gap:14px;text-align:left}.tv-box img{width:100%;max-height:340px;object-fit:cover;border-radius:5px}.tv-logo{color:#e50914;font-size:1.3rem;font-weight:900;letter-spacing:.12em}.tv-box small{color:#aaa;font-weight:800;letter-spacing:.1em}.stream-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stream-picker h2,.stream-picker p{grid-column:1/-1;margin:0}.stream-picker p{color:#aaa}.stream-choice{padding:16px;border:1px solid #353535;border-radius:5px;background:#1e1e1e;color:#fff;text-align:left;font:700 1rem inherit;cursor:pointer}.stream-choice:hover{background:#2b2b2b;border-color:#777}
 @media (max-width:760px){.stream-live{grid-template-columns:1fr;padding:20px}.live-replays{grid-auto-columns:70vw}.stream-section{padding-bottom:31px}.stream-list-btn{opacity:1}.stream-picker{grid-template-columns:1fr;padding:22px}.stream-top10 .card::before{font-size:1.8rem;bottom:38px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Onglets façon Netflix */
+#tbLinks > a:not([data-nf]) { display: none !important; }
+.tb-links > a.nf-tab { cursor: pointer; }
+body.nf-alt .hero, body.nf-alt main { display: none; }
+#nfView { min-height: 80vh; padding-bottom: 60px; }
+.nf-bill, .nf-screen { position: relative; display: flex; align-items: flex-end; min-height: min(560px, 72vh); padding: clamp(90px, 14vw, 150px) clamp(18px, 4vw, 58px) 56px; background: linear-gradient(90deg, #090909 0, rgba(9,9,9,.78) 30%, transparent 72%), linear-gradient(0deg, #090909 0, transparent 38%), var(--bg-img) center / cover; }
+.nf-bill-in, .nf-screen { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 12px; }
+.nf-bill-in { display: flex; max-width: 620px; }
+.nf-bill h1, .nf-screen h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: .95; letter-spacing: -.05em; text-transform: uppercase; max-width: 760px; }
+.nf-bill p { margin: 0; max-width: 520px; color: #ddd; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.nf-badge { font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.nf-bill-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.nf-btn { padding: 10px 22px; border: 0; border-radius: 5px; font: inherit; font-weight: 800; cursor: pointer; transition: opacity .2s; }
+.nf-btn:hover { opacity: .8; }
+.nf-btn.white { background: #fff; color: #000; }
+.nf-btn.grey { background: rgba(109,109,110,.7); color: #fff; }
+.nf-rows { padding: 0 clamp(18px, 4vw, 58px); }
+.nf-bill + .nf-rows { margin-top: -30px; position: relative; }
+.nf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 26px 0 18px; }
+.nf-bar h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.03em; }
+.nf-gwrap { position: relative; }
+.nf-genre { padding: 7px 16px; border: 1px solid #fff8; border-radius: 3px; background: #000a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.nf-menu { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; display: grid; grid-template-columns: repeat(3, minmax(130px, 1fr)); gap: 2px 18px; width: max-content; max-width: 86vw; padding: 16px 18px; background: rgba(0,0,0,.94); border: 1px solid #fff3; }
+.nf-menu[hidden] { display: none; }
+.nf-menu button { padding: 5px 0; border: 0; background: none; color: #bbb; text-align: left; font: inherit; cursor: pointer; }
+.nf-menu button:hover, .nf-menu button.on { color: #fff; font-weight: 800; }
+.nf-row { position: relative; }
+.nf-arrow { position: absolute; top: 44px; bottom: 42px; z-index: 5; width: 46px; border: 0; background: rgba(0,0,0,.62); color: #fff; font-size: 2.4rem; opacity: 0; cursor: pointer; transition: opacity .2s; }
+.nf-row:hover .nf-arrow { opacity: 1; }
+.nf-arrow.l { left: -8px; border-radius: 0 4px 4px 0; } .nf-arrow.r { right: -8px; border-radius: 4px 0 0 4px; }
+@media (hover: none) { .nf-arrow { display: none; } }
+.nf-row .card { transition: transform .25s ease, box-shadow .25s ease; }
+.nf-row .card:hover { transform: scale(1.04); z-index: 4; box-shadow: 0 12px 30px #000c; }
+.nf-top .stream-row { counter-reset: nfn; padding-left: 6px; }
+.nf-top .card { counter-increment: nfn; position: relative; }
+.nf-top .card::before { content: counter(nfn); position: absolute; z-index: 3; left: 8px; bottom: 74px; font-size: 4.6rem; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 2px #fff; text-shadow: 0 0 18px #000a; pointer-events: none; }
+.nf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 9px; }
+.nf-empty { padding: 60px 0; color: #aaa; text-align: center; }
+.nf-tvpage .nf-screen { min-height: min(480px, 60vh); padding: 40px; border-radius: 8px; overflow: hidden; }
+.nf-tv h3 { margin: 26px 0 10px; }
+.nf-screen small { color: #ccc; font-weight: 700; }
+.nf-prog { display: block; width: min(420px, 100%); height: 4px; border-radius: 2px; background: #fff3; position: relative; overflow: hidden; }
+.nf-prog::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: #e50914; }
+.nf-remote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.nf-chip { padding: 8px 16px; border: 1px solid #fff4; border-radius: 999px; background: none; color: #ddd; font: inherit; font-weight: 700; cursor: pointer; }
+.nf-chip.on { background: #fff; color: #000; }
+.nf-guide { display: grid; gap: 2px; }
+.nf-epg { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 13px 14px; border: 0; border-top: 1px solid #fff1; background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; }
+.nf-epg:hover { background: #fff1; } .nf-epg b { color: #e50914; } .nf-epg small { color: #aaa; }
+@media (max-width: 760px) { .nf-menu { grid-template-columns: repeat(2, 1fr); } .nf-top .card::before { font-size: 3.4rem; bottom: 70px; } .nf-tvpage .nf-screen { padding: 22px; } }
+
+.nf-flag { position: absolute; z-index: 4; top: 8px; right: 8px; padding: 3px 8px; border-radius: 3px; background: #e50914; color: #fff; font-size: .68rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+.nf-i { margin-left: 6px; }
+.nf-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 22px; padding: 18px 22px; border: 1px dashed #fff4; border-radius: 8px; background: #ffffff0a; }
+.nf-lock span { color: #bbb; flex: 1; }
+.nf-info { position: relative; width: min(860px, 94vw); max-height: 92vh; overflow-y: auto; border-radius: 10px; background: #181818; box-shadow: 0 20px 60px #000; }
+.nf-info-img { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 320px; padding: 28px; background: linear-gradient(0deg, #181818 0, transparent 60%), var(--bg-img) center / cover; }
+.nf-info-img h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.04em; text-transform: uppercase; }
+.nf-info-body { padding: 4px 28px 30px; } .nf-info-body h3 { margin: 22px 0 12px; } .nf-meta { color: #aaa; font-weight: 700; }
+.nf-info .pl-x { position: absolute; top: 12px; right: 12px; z-index: 6; }
+@media (max-width: 760px) { .nf-info-img { min-height: 240px; padding: 18px; } .nf-info-body { padding: 4px 18px 24px; } }
+
+.nf-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-bottom: 18px; }
+.nf-pg { display: flex; flex-direction: column; overflow: hidden; border-radius: 6px; background: #181818; transition: transform .25s; }
+.nf-pg:hover { transform: scale(1.02); }
+.nf-pg img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.nf-pg-b { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px 18px; }
+.nf-pg-b h3 { margin: 0; } .nf-pg-b p { margin: 0; color: #bbb; white-space: pre-line; } .nf-pg-b small { color: #aaa; font-weight: 700; }
+.nf-price { padding: 3px 10px; border-radius: 3px; background: #e50914; color: #fff; font-weight: 900; }
+.nf-cat { margin: 22px 0 12px; font-size: 1.3rem; }
+.nf-faq { max-width: 860px; display: grid; gap: 2px; }
+.nf-faq details { background: #181818; border-radius: 4px; }
+.nf-faq summary { padding: 18px 22px; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.nf-faq summary:hover { background: #2a2a2a; }
+.nf-faq p { margin: 0; padding: 4px 22px 20px; color: #ccc; white-space: pre-line; }
+
+.in-frame #adminRoot { display: none !important; }
+.adm-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.adm-cal > b { padding: 4px; color: var(--muted); font-size: .8rem; text-align: center; }
+.adm-cal-c { min-height: 92px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+.adm-cal-c.off { border: 0; } .adm-cal-c.today { border-color: #e50914; box-shadow: inset 0 0 0 1px #e50914; }
+.adm-cal-c > small { color: var(--muted); }
+.adm-chip { padding: 3px 6px; border: 0; border-radius: 4px; background: #e50914; color: #fff; font-size: .72rem; text-align: left; cursor: grab; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-kan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.adm-col { padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); min-height: 140px; }
+.adm-col h4 { margin: 0 0 10px; }
+.adm-idea { padding: 10px; margin-bottom: 8px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .adm-kan { grid-template-columns: 1fr 1fr; } .adm-cal-c { min-height: 64px; } .adm-chip { font-size: .62rem; } }
+
+
+/* Look ciné */
+html { scroll-behavior: smooth; }
+::selection { background: var(--violet); color: #fff; }
+* { scrollbar-width: thin; scrollbar-color: var(--violet) #111; }
+#scrollBar { position: fixed; top: 0; left: 0; z-index: 9990; height: 3px; width: 0; background: linear-gradient(90deg, var(--violet), #ff5f6d, #ffc371); box-shadow: 0 0 12px var(--violet); pointer-events: none; }
+#spot { position: fixed; top: 0; left: 0; z-index: 1; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--violet) 22%, transparent), transparent 65%); pointer-events: none; opacity: 0; transition: opacity .4s; will-change: transform; mix-blend-mode: screen; }
+body.fx-on #spot { opacity: 1; }
+.glow-a, .glow-b { animation: fxDrift 18s ease-in-out infinite alternate; }
+.glow-b { animation-duration: 24s; animation-direction: alternate-reverse; }
+@keyframes fxDrift { from { transform: translate3d(-4vw, -3vh, 0) scale(1); } to { transform: translate3d(5vw, 6vh, 0) scale(1.18); } }
+.topbar { backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 8px 30px #0008; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--violet), transparent); opacity: .7; }
+.tb-links > a { position: relative; }
+.tb-links > a::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 0; height: 2px; border-radius: 2px; background: var(--violet); box-shadow: 0 0 10px var(--violet); transition: width .3s, left .3s; }
+.tb-links > a:hover::after, .tb-links > a.on::after { width: 70%; left: 15%; }
+.hero h1 a { background: linear-gradient(100deg, #fff 20%, #ffb3b8 40%, var(--violet) 55%, #fff 75%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fxShine 6s linear infinite; filter: drop-shadow(0 6px 28px color-mix(in srgb, var(--violet) 45%, transparent)); }
+@keyframes fxShine { to { background-position: -250% 0; } }
+.btn-glow { position: relative; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.btn-glow:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 34px color-mix(in srgb, var(--violet) 55%, transparent); }
+.btn-glow::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #fff5 50%, transparent 70%); transform: translateX(-120%); }
+.btn-glow:hover::before { transform: translateX(120%); transition: transform .7s; }
+.card { will-change: transform; transition: transform .18s ease-out, box-shadow .3s, outline-color .3s; outline: 1px solid transparent; }
+.card:hover { box-shadow: 0 16px 40px #000b, 0 0 0 1px color-mix(in srgb, var(--violet) 70%, transparent), 0 0 28px color-mix(in srgb, var(--violet) 30%, transparent); z-index: 3; }
+.card .thumb img { transition: transform .6s ease, filter .4s; }
+.card:hover .thumb img { transform: scale(1.09); filter: saturate(1.2) brightness(1.05); }
+.block > h2, .block-head h2, .stream-head h2, .nf-bar h2 { position: relative; padding-left: 14px; }
+.block > h2::before, .block-head h2::before, .stream-head h2::before, .nf-bar h2::before { content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 4px; border-radius: 3px; background: linear-gradient(var(--violet), #ff8a5c); box-shadow: 0 0 12px var(--violet); }
+.reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.nf-bill, .nf-screen { animation: fxZoom 1.4s ease-out both; }
+@keyframes fxZoom { from { opacity: .4; background-size: 112%; } to { opacity: 1; } }
+.chip.on, .nf-chip.on { box-shadow: 0 0 18px color-mix(in srgb, var(--violet) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) { .glow-a, .glow-b, .hero h1 a, .nf-bill, .nf-screen { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -2571,7 +2694,7 @@ function icon(d) {
   const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('fill-rule', 'evenodd'); svg.append(p);
   return svg;
 }
-const TABS = [['home', 'Accueil', ICON.home], ['video', 'Vidéos', ICON.play], ['short', 'Shorts', ICON.phone], ['replay', 'Rediffusions live', ICON.play], ['playlists', 'Playlists', ICON.sync], ['classify', 'Classer', ICON.tune], ['teaser', 'Événements', ICON.bolt], ['blocks', 'Messages', ICON.sync], ['theme', 'Thèmes', ICON.tune], ['kit', 'Kit média', ICON.play], ['comm', 'Communauté', ICON.sync], ['stats', 'Statistiques', ICON.play], ['lock', 'Verrouillage', ICON.lock], ['codes', 'Codes', ICON.unlock], ['magic', 'Lien magique', ICON.sync], ['codestats', 'Tableau des codes', ICON.play], ['settings', 'Réglages', ICON.tune], ['log', 'Historique', ICON.history]];
+const TABS = [['home', 'Accueil', ICON.home], ['video', 'Vidéos', ICON.play], ['short', 'Shorts', ICON.phone], ['replay', 'Rediffusions live', ICON.play], ['playlists', 'Playlists', ICON.sync], ['classify', 'Classer', ICON.tune], ['teaser', 'Événements', ICON.bolt], ['blocks', 'Messages', ICON.sync], ['pages', 'Pages du site', ICON.tune], ['calendar', 'Calendrier', ICON.history], ['ideas', 'Idées de vidéos', ICON.bolt], ['tpl', 'Modèles', ICON.tune], ['fix', 'À corriger', ICON.tune], ['preview', 'Aperçu', ICON.phone], ['theme', 'Thèmes', ICON.tune], ['kit', 'Kit média', ICON.play], ['comm', 'Communauté', ICON.sync], ['stats', 'Statistiques', ICON.play], ['lock', 'Verrouillage', ICON.lock], ['codes', 'Codes', ICON.unlock], ['magic', 'Lien magique', ICON.sync], ['codestats', 'Tableau des codes', ICON.play], ['settings', 'Réglages', ICON.tune], ['log', 'Historique', ICON.history]];
 const TAB_GROUP = { home: 'Général', video: 'Contenu', short: 'Contenu', replay: 'Contenu', playlists: 'Contenu', classify: 'Contenu', teaser: 'Compte à rebours', blocks: 'Personnalisation', theme: 'Personnalisation', kit: 'Personnalisation', comm: 'Site', stats: 'Site', lock: 'Site', codes: 'Site', magic: 'Site', codestats: 'Site', settings: 'Site', log: 'Système' };
 const TITLES = { home: 'Tableau de bord', video: 'Mes vidéos', short: 'Mes Shorts', replay: 'Mes rediffusions live', playlists: 'Mes playlists', codes: 'Codes secrets', magic: 'Liens magiques', codestats: 'Tableau de bord des codes', teaser: 'Événements & comptes à rebours', comm: 'Communauté : abonnés, défi, alerte', stats: 'Statistiques', lock: 'Verrouillage du site', log: 'Historique & sauvegardes', settings: 'Réglages du site' };
 const SUBS = {
@@ -3444,6 +3567,18 @@ function showDashboard() {
     content = lockView(s.settings);
   } else if (tab === 'classify') {
     content = classifyView(s);
+  } else if (tab === 'pages') {
+    content = pagesView(s.settings);
+  } else if (tab === 'calendar') {
+    content = calendarView(s);
+  } else if (tab === 'ideas') {
+    content = ideasView(s.settings);
+  } else if (tab === 'tpl') {
+    content = tplView(s.settings);
+  } else if (tab === 'fix') {
+    content = fixView(s);
+  } else if (tab === 'preview') {
+    content = previewView();
   } else if (tab === 'blocks') {
     content = blocksView(s.settings);
   } else if (tab === 'kit') {
@@ -4742,6 +4877,277 @@ function streamRender() {
   const pick = document.getElementById('ctaPick'); pick.textContent = '🎯 Je regarde quoi ?'; pick.onclick = () => streamPicker(unlocked);
 }
 { const _renderStreaming = renderPublic; renderPublic = function () { const r = _renderStreaming.apply(this, arguments); try { streamRender(); } catch (e) { console.warn('Streaming local indisponible', e); } return r; }; }
+
+/* ======= Pages du site : FAQ, Actus, Boutique, Mon setup (remplies depuis le panel, stockées dans les réglages) ======= */
+const PG = {
+  news:['Actus', [['title','Titre'], ['date','Date','date'], ['text','Texte','area'], ['img','Image','img'], ['url','Lien https:// (facultatif)']]],
+  faq:['FAQ', [['q','Question'], ['a','Réponse','area']]],
+  shop:['Boutique', [['title','Produit'], ['price','Prix (ex. 24,90 €)'], ['text','Description','area'], ['img','Image','img'], ['url','Lien https://…']]],
+  setup:['Mon setup', [['title','Matériel'], ['cat','Catégorie (ex. Micro, PC, Caméra)'], ['text','Pourquoi je l’utilise','area'], ['img','Image','img'], ['url','Lien https:// (facultatif)']]]
+};
+let pgSec = 'news', pgDraft = null;
+function pagesView(settings) {
+  const pages = settings.pages || {}, fields = PG[pgSec][1], list = pages[pgSec] || [], d = pgDraft;
+  const put = (arr) => { patchSettings({ pages: { ...pages, [pgSec]: arr } }); renderPublic(); };
+  const box = (...k) => el('div', { style:'padding:18px;margin-bottom:16px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)' }, ...k);
+  const chips = el('div', { style:'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px' }, Object.entries(PG).map(([k, [n]]) => el('button', { type:'button', class:'btn small' + (k === pgSec ? ' primary' : ''), text:n + ' (' + (pages[k] || []).length + ')', onclick:() => { pgSec = k; pgDraft = null; showDashboard(); } })));
+  if (!d) return el('div', {}, chips, box(
+    el('div', { style:'display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap' }, el('h3', { text:PG[pgSec][0], style:'margin:0' }), el('button', { type:'button', class:'btn primary', text:'+ Ajouter', onclick:() => { pgDraft = { id:pgSec + '_' + Date.now().toString(36) }; showDashboard(); } })),
+    el('p', { style:'color:var(--muted)', text:'Cet onglet apparaît sur le site dès qu’il contient au moins un élément.' }),
+    list.length ? list.map((x, i) => el('div', { style:'display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)' }, el('b', { style:'flex:1;min-width:0', text:x.title || x.q || 'Sans titre' }),
+      el('button', { type:'button', class:'btn small', text:'Modifier', onclick:() => { pgDraft = { ...x }; showDashboard(); } }),
+      el('button', { type:'button', class:'btn small', text:'Supprimer', onclick:() => { if (confirm('Supprimer cet élément ?')) { put(list.filter((_, j) => j !== i)); logAct(PG[pgSec][0] + ' : élément supprimé'); showDashboard(); } } }))) : el('p', { style:'color:var(--muted)', text:'Rien pour l’instant.' })));
+  const form = fields.map(([k, label, type]) => {
+    if (type === 'img') { const f = el('input', { type:'file', accept:'image/png,image/jpeg,image/webp', hidden:true, onchange:async (e) => { const fl = e.target.files[0]; if (!fl) return; try { d.img = await cbResize(fl); showDashboard(); } catch { toast('Image illisible', 'error'); } } });
+      return el('div', { style:'margin-bottom:12px;display:flex;gap:8px;align-items:center' }, f, el('button', { type:'button', class:'btn small', text:d.img ? 'Changer l’image' : 'Choisir une image', onclick:() => f.click() }), d.img ? el('button', { type:'button', class:'btn small', text:'Retirer', onclick:() => { d.img = ''; showDashboard(); } }) : null); }
+    const n = el(type === 'area' ? 'textarea' : 'input', type === 'area' ? { rows:4, maxlength:1500 } : { type:type === 'date' ? 'date' : 'text', maxlength:300 }); n.value = d[k] || ''; n.addEventListener('input', () => { d[k] = n.value; });
+    return el('label', { style:'display:grid;gap:6px;margin-bottom:12px' }, el('span', { style:'font-size:.85rem;color:var(--muted)', text:label }), n);
+  });
+  return el('div', {}, chips, box(el('h3', { style:'margin-top:0', text:PG[pgSec][0] + ' : ' + (list.some(x => x.id === d.id) ? 'modifier' : 'nouvel élément') }), form,
+    el('div', { style:'display:flex;gap:8px' }, el('button', { type:'button', class:'btn primary', text:'Enregistrer', onclick:() => {
+      if (!String(d[fields[0][0]] || '').trim()) { toast('Remplis le premier champ', 'error'); return; }
+      put(list.some(x => x.id === d.id) ? list.map(x => x.id === d.id ? { ...d } : x) : [...list, { ...d }]); logAct(PG[pgSec][0] + ' : élément enregistré'); pgDraft = null; toast('Enregistré'); showDashboard(); } }),
+      el('button', { type:'button', class:'btn', text:'Annuler', onclick:() => { pgDraft = null; showDashboard(); } }))));
+}
+function nfPgCard(sec, x) {
+  const img = /^(data:image\/|https:\/\/)/.test(x.img || '') ? el('img', { src:x.img, alt:'', loading:'lazy' }) : null, ok = Date.parse(x.date);
+  return el('article', { class:'nf-pg' }, img, el('div', { class:'nf-pg-b' }, sec === 'shop' && x.price ? el('span', { class:'nf-price', text:x.price }) : null,
+    sec === 'news' && ok ? el('small', { text:new Date(x.date).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }) }) : null,
+    el('h3', { text:x.title }), x.text ? el('p', { text:x.text }) : null,
+    isHttp(x.url) ? el('a', { class:'nf-btn white', href:x.url, target:'_blank', rel:'noopener noreferrer', text:sec === 'shop' ? 'Voir le produit' : 'En savoir plus' }) : null));
+}
+function nfPages(tab, settings) {
+  const list = ((settings.pages || {})[tab] || []).slice(), rows = [nfBar(PG[tab][0], [], false)];
+  if (tab === 'faq') rows.push(el('div', { class:'nf-faq' }, list.map(x => el('details', {}, el('summary', { text:x.q }), el('p', { text:x.a || '' })))));
+  else if (tab === 'setup') [...new Set(list.map(x => (x.cat || '').trim() || 'Matériel'))].forEach(c => rows.push(el('h3', { class:'nf-cat', text:c }), el('div', { class:'nf-pgrid' }, list.filter(x => ((x.cat || '').trim() || 'Matériel') === c).map(x => nfPgCard(tab, x)))));
+  else { if (tab === 'news') list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); rows.push(el('div', { class:'nf-pgrid' }, list.map(x => nfPgCard(tab, x)))); }
+  return [el('div', { class:'nf-rows', style:'padding-top:70px' }, rows)];
+}
+/* ======= Outils du panel : calendrier, idées, modèles, à corriger, aperçu mobile/PC ======= */
+if (window.self !== window.top) document.documentElement.classList.add('in-frame');
+let admMonth = new Date(); admMonth.setDate(1);
+const admDay = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const admBox = (...k) => el('div', { style:'padding:18px;margin-bottom:16px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)' }, ...k);
+const admBtn = (t, f, label) => el('button', { type:'button', class:'btn small', text:t, 'aria-label':label || t, onclick:f });
+function admMoveItem(id, key) {
+  const items = readLocal('items') || [], it = items.find(x => String(x.id) === String(id)); if (!it) return;
+  const m = /T(\d\d:\d\d)/.exec(it.publishAt || ''); it.publishAt = key + 'T' + (m ? m[1] : '18:00');
+  try { save('items', items); } catch (e) { toast(e.message, 'error'); return; }
+  logAct('Publication déplacée : ' + it.title); renderPublic(); showDashboard();
+}
+function calendarView(s) {
+  const y = admMonth.getFullYear(), mo = admMonth.getMonth(), lead = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate(), today = admDay(new Date()), byDay = {};
+  s.items.filter(i => i.publishAt && !isNaN(Date.parse(i.publishAt))).forEach(i => (byDay[admDay(new Date(i.publishAt))] ||= []).push(i));
+  const go = (d) => () => { admMonth = d ? new Date(y, mo + d, 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1); showDashboard(); };
+  const cells = []; for (let n = 0; n < lead; n++) cells.push(el('div', { class:'adm-cal-c off' }));
+  for (let d = 1; d <= days; d++) {
+    const key = admDay(new Date(y, mo, d));
+    const c = el('div', { class:'adm-cal-c' + (key === today ? ' today' : '') }, el('small', { text:String(d) }), (byDay[key] || []).map(i => el('button', { type:'button', class:'adm-chip', draggable:'true', title:'Glisse sur un autre jour, ou clique pour saisir une date', text:i.title,
+      ondragstart:(e) => e.dataTransfer.setData('text/plain', String(i.id)),
+      onclick:() => { const v = prompt('Nouvelle date de publication (AAAA-MM-JJ) :', key); if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.trim())) admMoveItem(i.id, v.trim()); } })));
+    c.addEventListener('dragover', e => e.preventDefault()); c.addEventListener('drop', e => { e.preventDefault(); admMoveItem(e.dataTransfer.getData('text/plain'), key); });
+    cells.push(c);
+  }
+  const n = Object.values(byDay).flat().length;
+  return admBox(el('div', { style:'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px' }, admBtn('‹', go(-1), 'Mois précédent'), el('h3', { style:'margin:0;min-width:170px;text-align:center;text-transform:capitalize', text:new Date(y, mo, 1).toLocaleDateString('fr-FR', { month:'long', year:'numeric' }) }), admBtn('›', go(1), 'Mois suivant'), admBtn('Aujourd’hui', go(0))),
+    el('p', { style:'color:var(--muted)', text:n ? 'Glisse une vidéo sur un autre jour pour la déplacer (ou clique dessus pour saisir une date). L’heure ne change pas.' : 'Aucune vidéo programmée. Programme une publication dans la fiche d’une vidéo pour la voir ici.' }),
+    el('div', { class:'adm-cal' }, ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => el('b', { text:d })), cells));
+}
+const IDEA_COLS = ['Idée', 'En cours', 'Tourné', 'Publié'];
+function ideasView(settings) {
+  const list = settings.ideas || [], put = (a) => { patchSettings({ ideas:a }); showDashboard(); };
+  const inp = el('input', { type:'text', maxlength:120, placeholder:'Nouvelle idée de vidéo…' });
+  const add = () => { const t = inp.value.trim(); if (t) put([...list, { id:'id_' + Date.now().toString(36), t, col:0 }]); };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+  return admBox(el('h3', { style:'margin-top:0', text:'Idées de vidéos' }), el('div', { style:'display:flex;gap:8px;margin-bottom:16px' }, inp, el('button', { type:'button', class:'btn primary', text:'Ajouter', onclick:add })),
+    el('div', { class:'adm-kan' }, IDEA_COLS.map((n, c) => { const col = list.filter(x => (x.col || 0) === c);
+      return el('div', { class:'adm-col' }, el('h4', { text:n + ' (' + col.length + ')' }), col.map(x => el('div', { class:'adm-idea' }, el('span', { text:x.t }), el('div', { style:'display:flex;gap:4px;margin-top:8px' },
+        c > 0 ? admBtn('◀', () => put(list.map(y => y === x ? { ...y, col:c - 1 } : y)), 'Reculer') : null, c < 3 ? admBtn('▶', () => put(list.map(y => y === x ? { ...y, col:c + 1 } : y)), 'Avancer') : null, admBtn('×', () => put(list.filter(y => y !== x)), 'Supprimer'))))); })));
+}
+function tplView(settings) {
+  const list = settings.tpls || [], put = (a) => { patchSettings({ tpls:a }); showDashboard(); }, f = {};
+  const field = (k, label, area) => { const n = el(area ? 'textarea' : 'input', area ? { rows:4, maxlength:3000 } : { type:'text', maxlength:200 }); f[k] = n; return el('label', { style:'display:grid;gap:6px;margin-bottom:12px' }, el('span', { style:'font-size:.85rem;color:var(--muted)', text:label }), n); };
+  const copy = (t) => () => { try { navigator.clipboard.writeText(t).then(() => toast('Copié')); } catch { toast('Copie impossible', 'error'); } };
+  return admBox(el('h3', { style:'margin-top:0', text:'Modèles de titres et de descriptions' }), el('p', { style:'color:var(--muted)', text:'Écris-les une fois, copie-les en un clic. Astuce : mets {jeu} ou {sujet} où tu veux changer un mot.' }),
+    list.map((x, i) => el('div', { style:'padding:12px 0;border-top:1px solid var(--line)' }, el('b', { text:x.name }), el('small', { style:'display:block;color:var(--muted);margin:4px 0 8px;white-space:pre-line', text:(x.title || '') + (x.desc ? '\n' + x.desc.slice(0, 140) : '') }),
+      el('div', { style:'display:flex;gap:6px;flex-wrap:wrap' }, admBtn('Copier le titre', copy(x.title || '')), admBtn('Copier la description', copy(x.desc || '')), admBtn('Supprimer', () => { if (confirm('Supprimer ce modèle ?')) put(list.filter((_, j) => j !== i)); })))),
+    el('h4', { text:'Nouveau modèle' }), field('name', 'Nom du modèle'), field('title', 'Titre'), field('desc', 'Description', true),
+    el('button', { type:'button', class:'btn primary', text:'Enregistrer le modèle', onclick:() => { if (!f.name.value.trim()) { toast('Donne un nom au modèle', 'error'); return; } put([...list, { id:'tpl_' + Date.now().toString(36), name:f.name.value.trim(), title:f.title.value, desc:f.desc.value }]); } }));
+}
+function fixView(s) {
+  const its = s.items.filter(i => i.kind !== 'replay'), checks = [['Sans catégorie', i => !itemCats(i).length], ['Sans description', i => !String(i.description || '').trim()], ['Sans miniature', i => !i.thumb && !/youtu/i.test(i.url || '')], ['Lien absent ou cassé', i => !isHttp(i.url)], ['Sans durée', i => !(+i.dur > 0)]];
+  return el('div', {}, admBox(el('h3', { style:'margin:0', text:'À corriger' }), el('p', { style:'color:var(--muted);margin:6px 0 0', text:'Les vidéos et Shorts qui manquent d’informations, pour que le site reste propre.' })),
+    checks.map(([n, fn]) => { const bad = its.filter(fn);
+      return admBox(el('div', { style:'display:flex;justify-content:space-between;align-items:center;gap:10px' }, el('b', { text:(bad.length ? '⚠️ ' : '✅ ') + n + ' (' + bad.length + ')' }), n === 'Sans catégorie' && bad.length ? admBtn('Aller classer', () => { tab = 'classify'; showDashboard(); }) : null),
+        bad.length ? el('ul', { style:'margin:10px 0 0;padding-left:18px;color:var(--muted)' }, bad.slice(0, 15).map(i => el('li', { text:i.title }))) : null, bad.length > 15 ? el('small', { style:'color:var(--muted)', text:'… et ' + (bad.length - 15) + ' autres' }) : null); }));
+}
+let admDev = 'mobile';
+function previewView() {
+  const sizes = { mobile:['📱 Mobile', '390px', '760px'], tablet:['Tablette', '768px', '760px'], pc:['💻 PC', '100%', '700px'] };
+  const fr = el('iframe', { src:location.href.split('#')[0], title:'Aperçu du site', style:'border:1px solid var(--line);border-radius:12px;background:#000;width:' + sizes[admDev][1] + ';max-width:100%;height:' + sizes[admDev][2] });
+  return admBox(el('div', { style:'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px' }, Object.entries(sizes).map(([k, [n]]) => el('button', { type:'button', class:'btn small' + (k === admDev ? ' primary' : ''), text:n, onclick:() => { admDev = k; showDashboard(); } })), admBtn('↻ Recharger', () => showDashboard())), el('div', { style:'display:flex;justify-content:center' }, fr));
+}
+/* ======= Appli installable (bouton Installer + service worker) ======= */
+let pwaPrompt = null;
+const pwaStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pwaPrompt = e; pwaSync(); });
+window.addEventListener('appinstalled', () => { pwaPrompt = null; pwaSync(); });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+function pwaSync() {
+  const tools = document.querySelector('#tbLinks .tb-tools'); if (!tools) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !pwaStandalone(); let b = document.getElementById('pwaBtn');
+  if (pwaStandalone() || (!pwaPrompt && !ios)) { if (b) b.remove(); return; }
+  if (!b) { b = el('button', { id:'pwaBtn', type:'button', class:'tb-tool', title:'Installer Yolao' }, el('i', { 'aria-hidden':'true', text:'📲' }), el('span', { text:'Installer' })); b.addEventListener('click', pwaInstall); tools.prepend(b); }
+}
+async function pwaInstall() {
+  if (pwaPrompt) { pwaPrompt.prompt(); try { await pwaPrompt.userChoice; } catch { /* ignoré */ } pwaPrompt = null; pwaSync(); return; }
+  alert('Pour installer Yolao sur iPhone ou iPad : touche le bouton Partager, puis « Sur l’écran d’accueil ».');
+}
+{ const _rg = renderPublic; renderPublic = function () { const r = _rg.apply(this, arguments); try { pwaSync(); } catch (e) { console.warn('Installation indisponible', e); } return r; }; }
+/* ======= Look « ciné » : barre de progression, halo qui suit la souris, cartes en 3D ======= */
+{
+  const bar = el('div', { id:'scrollBar', 'aria-hidden':'true' }), spot = el('div', { id:'spot', 'aria-hidden':'true' }); document.body.append(bar, spot);
+  const upd = () => { const h = document.documentElement; bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; };
+  addEventListener('scroll', upd, { passive:true }); upd();
+  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let cur = null; document.body.classList.add('fx-on');
+    document.addEventListener('pointermove', (e) => {
+      spot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+      const c = e.target.closest ? e.target.closest('.card') : null, ok = c && c.closest('main, #nfView');
+      if (cur && cur !== c) cur.style.transform = ''; cur = ok ? c : null; if (!ok) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = 'perspective(800px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) scale(1.04)';
+    }, { passive:true });
+  }
+}
+/* ======= Onglets façon Netflix : Accueil, Vidéos, Séries, Shorts, Lives, Nouveautés, Ma liste, Mode TV ======= */
+const NF_TABS = [['home','Accueil'],['video','Vidéos'],['series','Séries'],['short','Shorts'],['live','Lives'],['new','Nouveautés'],['list','Ma liste'],['secret','🔒 Secret'],['news','Actus'],['shop','Boutique'],['setup','Mon setup'],['faq','FAQ'],['tv','Mode TV']];
+const NF_TITLES = { video:'Vidéos', series:'Séries', short:'Shorts', live:'Lives & rediffusions', new:'Nouveautés', list:'Ma liste', secret:'Secret', news:'Actus', shop:'Boutique', setup:'Mon setup', faq:'FAQ', tv:'Mode TV' };
+let nfTab = 'home', nfGenre = '', nfChan = 0;
+const nfByDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
+const nfPlay = (i, list) => canPlay(i) ? openPlayer(i, list) : window.open(i.url, '_blank', 'noopener');
+function nfRow(title, items, kind, top) {
+  const s = streamSection(title, items.slice(0, 20), kind); if (!s) return null;
+  const row = s.querySelector('.stream-row'), go = (d) => row.scrollBy({ left: d * row.clientWidth * .85, behavior: 'smooth' });
+  s.classList.add('nf-row'); if (top) s.classList.add('nf-top');
+  s.append(el('button', { class:'nf-arrow l', type:'button', 'aria-label':'Précédent', text:'‹', onclick:() => go(-1) }), el('button', { class:'nf-arrow r', type:'button', 'aria-label':'Suivant', text:'›', onclick:() => go(1) }));
+  return s;
+}
+function nfBillboard(i, pool, label) {
+  if (!i) return null;
+  const on = streamInList(i);
+  return el('section', { class:'nf-bill', style:'--bg-img:url("' + thumbOf(i) + '")' }, el('div', { class:'nf-bill-in' },
+    el('span', { class:'nf-badge', text:label }), el('h1', { text:i.title }), i.description ? el('p', { text:i.description }) : null,
+    el('div', { class:'nf-bill-btns' }, el('button', { type:'button', class:'nf-btn white', text:'▶ Lecture', onclick:() => nfPlay(i, pool) }),
+      el('button', { type:'button', class:'nf-btn grey', text:on ? '✓ Dans Ma liste' : '+ Ma liste', onclick:() => streamToggleList(i) }),
+      el('button', { type:'button', class:'nf-btn grey', text:'ⓘ Plus d’infos', onclick:() => nfInfo(i) }))));
+}
+function nfBar(title, pool, withGenres) {
+  const bar = el('div', { class:'nf-bar' }, el('h2', { text:title }));
+  const cats = withGenres ? [...new Set(pool.flatMap(itemCats))].sort((a, b) => a.localeCompare(b, 'fr')) : [];
+  if (!cats.length) return bar;
+  const menu = el('div', { class:'nf-menu', hidden:true }, cats.map(c => el('button', { type:'button', class:c === nfGenre ? 'on' : '', text:c, onclick:() => { nfGenre = c; nfRender(); } })));
+  const btn = el('button', { type:'button', class:'nf-genre', text:nfGenre ? 'Genre : ' + nfGenre + ' ▾' : 'Genres ▾', onclick:(e) => { e.stopPropagation(); menu.hidden = !menu.hidden; } });
+  bar.append(el('div', { class:'nf-gwrap' }, btn, menu));
+  if (nfGenre) bar.append(el('button', { type:'button', class:'nf-btn grey', text:'× Tous les genres', onclick:() => { nfGenre = ''; nfRender(); } }));
+  return bar;
+}
+function nfTv(all) {
+  const gm = (i) => i.game === 'yes' || itemCats(i).some(x => /gaming|jeu/i.test(x));
+  const chans = [['Yolao TV', () => true], ['Gaming', gm], ['Shorts', i => i.kind === 'short'], ['Lives', i => i.kind === 'replay'], ['Best-of', i => i.action === 'yes']]
+    .map(([n, f]) => [n, all.filter(i => isHttp(i.url) && f(i)).sort(nfByDate)]).filter(c => c[1].length);
+  if (!chans.length) return el('p', { class:'nf-empty', text:'La programmation arrive bientôt.' });
+  nfChan = (nfChan + chans.length) % chans.length;
+  const [name, list] = chans[nfChan], len = (i) => Math.max(1, +i.dur || (i.kind === 'short' ? 1 : 10)) * 60000;
+  const total = list.reduce((n, i) => n + len(i), 0); let t = Date.now() % total, idx = 0;
+  while (t >= len(list[idx])) { t -= len(list[idx]); idx++; }
+  const cur = list[idx], start = Date.now() - t, hm = (ms) => new Date(ms).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+  const guide = []; let at = start + len(cur);
+  for (let n = 1; n <= 6; n++) { const it = list[(idx + n) % list.length]; guide.push(el('button', { type:'button', class:'nf-epg', onclick:() => nfPlay(it, list) }, el('b', { text:hm(at) }), el('span', { text:it.title }), el('small', { text:streamDuration(it) }))); at += len(it); }
+  const zap = (d) => { nfChan += d; nfRender(); };
+  return el('div', { class:'nf-tv' },
+    el('div', { class:'nf-screen', style:'--bg-img:url("' + thumbOf(cur) + '")' }, el('span', { class:'nf-badge', text:'● EN DIRECT · ' + name.toUpperCase() }), el('h1', { text:cur.title }), el('small', { text:hm(start) + ' – ' + hm(start + len(cur)) }),
+      el('i', { class:'nf-prog', style:'--p:' + Math.round(t / len(cur) * 100) + '%' }), el('div', { class:'nf-bill-btns' }, el('button', { type:'button', class:'nf-btn white', text:'▶ Regarder', onclick:() => nfPlay(cur, list) }))),
+    el('div', { class:'nf-remote' }, el('button', { type:'button', class:'nf-btn grey', text:'◀', 'aria-label':'Chaîne précédente', onclick:() => zap(-1) }),
+      chans.map(([n], k) => el('button', { type:'button', class:'nf-chip' + (k === nfChan ? ' on' : ''), text:(k + 1) + ' · ' + n, onclick:() => { nfChan = k; nfRender(); } })),
+      el('button', { type:'button', class:'nf-btn grey', text:'▶', 'aria-label':'Chaîne suivante', onclick:() => zap(1) })),
+    el('h3', { text:'À suivre sur ' + name }), el('div', { class:'nf-guide' }, guide));
+}
+function nfPage(tab, all, settings, teasers) {
+  if (PG[tab]) return nfPages(tab, settings);
+  if (tab === 'tv') return [el('div', { class:'nf-rows nf-tvpage' }, nfBar('Mode TV', [], false), nfTv(all))];
+  if (tab === 'secret') {
+    const sec = publicItems().filter(i => i.tier), open = sec.filter(i => !isLockedItem(i)).sort(nfByDate), n = sec.length - open.length, pl = n > 1 ? 's' : '';
+    return [nfBillboard(open[0], open, '🔒 Contenu secret'), el('div', { class:'nf-rows' }, [nfBar('Secret', [], false),
+      n ? el('div', { class:'nf-lock' }, el('b', { text:'🔒 ' + n + ' contenu' + pl + ' secret' + pl + ' verrouillé' + pl }), el('span', { text:'Entre un code pour ' + (n > 1 ? 'les' : 'le') + ' débloquer.' }), el('button', { type:'button', class:'nf-btn white', text:'🎮 Entrer un code', onclick:() => document.getElementById('ctaCheat').click() })) : null,
+      nfRow('Débloqués', open, 'video')].filter(Boolean))].filter(Boolean);
+  }
+  const vids = all.filter(i => i.kind === 'video'), shorts = all.filter(i => i.kind === 'short'), reps = all.filter(i => i.kind === 'replay'), mine = all.filter(streamInList);
+  const pool = { video:vids, short:shorts, series:all.filter(i => (i.series || '').trim()), live:reps, new:all, list:mine }[tab] || all;
+  const cur = pool.slice().sort(nfByDate), k = tab === 'short' ? 'short' : 'video', genres = ['video', 'series', 'short'].includes(tab);
+  const rows = [nfBar(NF_TITLES[tab], pool, genres)];
+  if (genres && nfGenre) {
+    const g = cur.filter(i => itemCats(i).includes(nfGenre)), grid = el('div', { class:'nf-grid' }); g.forEach(i => grid.append(card(i, k, false, g))); rows.push(grid);
+  } else if (tab === 'list') {
+    if (mine.length) { const grid = el('div', { class:'nf-grid' }); cur.forEach(i => grid.append(card(i, 'video', false, cur))); rows.push(grid); }
+  } else if (tab === 'series') {
+    [...new Set(pool.map(i => i.series.trim()))].sort((a, b) => a.localeCompare(b, 'fr')).forEach(n => rows.push(nfRow(n, pool.filter(i => i.series.trim() === n).sort((a, b) => -nfByDate(a, b)), 'video')));
+  } else if (tab === 'live') {
+    rows.push(streamLive(settings, all), nfRow('Rediffusions', cur, 'video'));
+  } else if (tab === 'new') {
+    const day = 864e5, since = (d) => cur.filter(i => Date.now() - Date.parse(i.date) <= d * day);
+    rows.push(nfRow('🏆 Top 10 en ce moment', cur.slice().sort((a, b) => +!!b.pinned - +!!a.pinned || nfByDate(a, b)).slice(0, 10), 'video', true), nfRow('Ajoutés cette semaine', since(7), 'video'), nfRow('Ajoutés ce mois-ci', since(31), 'video'), streamProgramme(teasers));
+  } else {
+    const cats = [...new Set(pool.flatMap(itemCats))].sort((a, b) => a.localeCompare(b, 'fr'));
+    rows.push(nfRow('Nouveautés', cur, k)); cats.forEach(c => rows.push(nfRow(c, cur.filter(i => itemCats(i).includes(c)), k)));
+  }
+  const body = rows.filter(Boolean);
+  if (body.length < 2) body.push(el('p', { class:'nf-empty', text:tab === 'list' ? 'Ta liste est vide. Clique sur « + Ma liste » sur n’importe quel contenu.' : tab === 'series' ? 'Aucune série pour l’instant : donne un nom de série à tes vidéos dans le Studio.' : 'Rien à afficher pour l’instant.' }));
+  return [tab === 'list' ? null : nfBillboard(cur.find(i => i.pinned) || cur[0], cur, tab === 'live' ? 'Dernier live' : 'À la une · YOLAO ORIGINAL'), el('div', { class:'nf-rows' }, body)];
+}
+function nfInfo(i) {
+  const all = streamItems(), cats = itemCats(i), on = streamInList(i), close = () => ov.remove();
+  const sim = all.filter(x => streamId(x) !== streamId(i) && (itemCats(x).some(c => cats.includes(c)) || (i.series && x.series === i.series) || x.kind === i.kind)).slice(0, 6);
+  const yr = Date.parse(i.date) ? new Date(i.date).getFullYear() : '';
+  const grid = el('div', { class:'nf-grid' }); sim.forEach(x => grid.append(card(x, x.kind === 'short' ? 'short' : 'video', false, sim))); grid.addEventListener('click', close);
+  const box = el('div', { class:'nf-info', role:'dialog', 'aria-modal':'true', 'aria-label':i.title },
+    el('button', { class:'pl-x', type:'button', text:'×', 'aria-label':'Fermer', onclick:close }),
+    el('div', { class:'nf-info-img', style:'--bg-img:url("' + thumbOf(i) + '")' }, el('h2', { text:i.title }), el('div', { class:'nf-bill-btns' },
+      el('button', { type:'button', class:'nf-btn white', text:'▶ Lecture', onclick:() => { close(); nfPlay(i, all); } }),
+      el('button', { type:'button', class:'nf-btn grey', text:on ? '✓ Dans Ma liste' : '+ Ma liste', onclick:() => { close(); streamToggleList(i); } }))),
+    el('div', { class:'nf-info-body' }, el('p', { class:'nf-meta', text:[i.kind === 'short' ? 'Short' : i.kind === 'replay' ? 'Rediffusion live' : 'Vidéo', streamDuration(i), yr, i.series].filter(Boolean).join(' · ') }),
+      i.description ? el('p', { text:i.description }) : null, cats.length ? el('p', { class:'nf-meta', text:'Genres : ' + cats.join(', ') }) : null,
+      sim.length ? el('h3', { text:'Titres similaires' }) : null, sim.length ? grid : null));
+  const ov = el('div', { class:'tv-overlay' }, box); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } }); document.body.append(ov);
+}
+let nfTopMemo = [0, new Set()];
+function nfTopSet() { if (Date.now() - nfTopMemo[0] > 3000) nfTopMemo = [Date.now(), new Set(streamItems().sort((a, b) => +!!b.pinned - +!!a.pinned || nfByDate(a, b)).slice(0, 10).map(streamId))]; return nfTopMemo[1]; }
+{ const _card = card; card = function () { const c = _card.apply(this, arguments); try { const i = arguments[0], th = c.querySelector('.thumb'), f = [];
+    if (th && i && !i.tier) { if (Date.now() - Date.parse(i.date) <= 7 * 864e5) f.push('Nouveau'); if (nfTopSet().has(streamId(i))) f.push('Top 10'); if (f.length) th.append(el('span', { class:'nf-flag', text:f.join(' · ') })); } } catch { /* badge facultatif */ } return c; }; }
+{ const _tools = streamCardTools; streamCardTools = function (i) { const s = _tools(i), b = el('button', { type:'button', class:'stream-list-btn nf-i', 'aria-label':'Plus d’infos', text:'ⓘ' }); b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); nfInfo(i); }); s.append(b); return s; }; }
+function nfGo(k) { nfTab = k; nfGenre = ''; nfRender(); window.scrollTo({ top:0 }); }
+function nfRender() {
+  const cfg = streamCfg(); if (!cfg.enabled) return;
+  const nav = document.getElementById('tbLinks'), tools = nav.querySelector('.tb-tools');
+  const tabs = NF_TABS.filter(([k]) => (k !== 'tv' || cfg.tv) && (k !== 'list' || cfg.myList) && (k !== 'secret' || publicItems().some(i => i.tier)) && (!PG[k] || ((getStore().settings.pages || {})[k] || []).length));
+  if (!tabs.some(([k]) => k === nfTab)) nfTab = 'home';
+  nav.querySelectorAll('a[data-nf]').forEach(a => a.remove());
+  tabs.forEach(([k, l]) => nav.insertBefore(el('a', { href:'#', 'data-nf':k, class:'nf-tab' + (k === nfTab ? ' on' : ''), text:l, onclick:(e) => { e.preventDefault(); nfGo(k); } }), tools));
+  let rb = document.getElementById('ctaRandom');
+  if (rb && !rb.dataset.nf) { const n = rb.cloneNode(true); n.dataset.nf = '1'; rb.replaceWith(n); rb = n; }
+  if (rb && cfg.tv) { rb.textContent = '📺 Mode TV'; rb.onclick = () => nfGo('tv'); }
+  let v = document.getElementById('nfView'); if (!v) { v = el('div', { id:'nfView', hidden:true }); document.querySelector('.hero').before(v); }
+  document.body.classList.toggle('nf-alt', nfTab !== 'home'); v.hidden = nfTab === 'home';
+  if (nfTab === 'home') return;
+  const { teasers, settings } = getStore();
+  v.replaceChildren(...nfPage(nfTab, streamItems(), settings, teasers).filter(Boolean));
+}
+document.querySelector('.tb-brand').addEventListener('click', () => { if (nfTab !== 'home') nfGo('home'); });
+document.addEventListener('click', () => document.querySelectorAll('.nf-menu').forEach(m => { m.hidden = true; }));
+document.addEventListener('keydown', (e) => { if (nfTab === 'tv' && !/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || '')) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { nfChan += e.key === 'ArrowRight' ? 1 : -1; nfRender(); } });
+setInterval(() => { if (nfTab === 'tv' && !document.hidden) try { nfRender(); } catch { /* ignore */ } }, 30000);
+{ const _renderNf = renderPublic; renderPublic = function () { const r = _renderNf.apply(this, arguments); try { nfRender(); } catch (e) { console.warn('Onglets Netflix indisponibles', e); } return r; }; }
 
 /* ======= Démarrage ======= */
 document.getElementById('search').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); renderPublic(); });
