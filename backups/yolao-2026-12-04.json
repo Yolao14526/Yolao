@@ -172,6 +172,30 @@
    "tv": true,
    "univers": true,
    "hero": ""
-  }
+  },
+  "blocks": [
+   {
+    "on": true,
+    "title": "Attention ",
+    "text": "⚠️ **Information :** les boutons **Pour toi, Live, Rediffusions, Clips & Shorts, Ma liste et Mode TV** ne sont pas encore fonctionnels. Ils sont actuellement **en cours de développement**. 🛠️",
+    "ico": "⚠️",
+    "img": "",
+    "accent": "#ff4d4d",
+    "bgAuto": true,
+    "bg": "#101018",
+    "fg": "",
+    "fs": 17,
+    "radius": 17,
+    "align": "left",
+    "width": "full",
+    "btnLabel": "",
+    "btnUrl": "",
+    "place": "hero",
+    "closable": false,
+    "from": "",
+    "to": "",
+    "id": "cb_mx938tt5"
+   }
+  ]
  }
 }
