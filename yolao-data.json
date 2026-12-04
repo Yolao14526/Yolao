@@ -1,0 +1,188 @@
+{
+ "items": [],
+ "teasers": [
+  {
+   "id": 1795975034488,
+   "created": 1795975034488,
+   "title": "Première Video (Uniquement sur le site)",
+   "description": "",
+   "at": "2026-12-06T19:00:00.000Z",
+   "image": "",
+   "link": "",
+   "linkLabel": "Regarder",
+   "badge": "Événement",
+   "endText": "C’est parti !",
+   "place": "hero",
+   "style": "event",
+   "color": "#ff4d6d",
+   "endMode": "live",
+   "ctaNow": false,
+   "live": false,
+   "enabled": true,
+   "repeat": "",
+   "showCount": true,
+   "chrono": false,
+   "tier": ""
+  }
+ ],
+ "settings": {
+  "lock": {
+   "type": "maintenance",
+   "targets": "all",
+   "reason": "Mise à jour du site",
+   "startedAt": 1796328339295,
+   "until": 1796332239295
+  },
+  "siteName": "",
+  "channelUrl": "",
+  "contactEmail": "",
+  "tagline": "",
+  "about": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "accent": "violet",
+  "bg": "dark",
+  "density": "normal",
+  "sort": "manual",
+  "maxVideos": 0,
+  "previewDelay": 450,
+  "previewStart": 8,
+  "announce": {
+   "text": "",
+   "tone": "info"
+  },
+  "publishUrl": "",
+  "links": {},
+  "showShorts": true,
+  "showStats": true,
+  "showRandom": true,
+  "showSearch": true,
+  "showDates": true,
+  "ambient": true,
+  "cursorGlow": true,
+  "calm": false,
+  "previewOn": true,
+  "newTab": true,
+  "season": "",
+  "ticker": {
+   "on": false,
+   "label": "BREAKING NEWS",
+   "text": "",
+   "color": "red",
+   "speed": "normal"
+  },
+  "mystery": {
+   "on": false,
+   "image": "",
+   "title": "",
+   "link": "",
+   "at": ""
+  },
+  "loadbar": {
+   "on": false,
+   "label": "Vidéo en cours de téléchargement…",
+   "doneText": "Vidéo téléchargée !",
+   "start": "2026-11-28T22:03:00.000Z",
+   "at": "2028-03-28T21:03:00.000Z"
+  },
+  "alertFx": {
+   "on": true,
+   "text": "Teste",
+   "seconds": 5,
+   "id": "1795903466150"
+  },
+  "cdShake": true,
+  "cdConfetti": true,
+  "cdSound": true,
+  "cdLive": true,
+  "playlists": [],
+  "comm": {
+   "subs": 53,
+   "goal": 100,
+   "goalLabel": "100 abonnée = Gros live",
+   "chal": "",
+   "chalText": "",
+   "chalUntil": "",
+   "warn": false,
+   "warnTitle": "Attention",
+   "warnText": "",
+   "db": "",
+   "likes": true,
+   "comments": true,
+   "badWords": "",
+   "poll": null,
+   "liveOn": false,
+   "liveUrl": "",
+   "liveTitle": "",
+   "spot": "",
+   "subsHist": [
+    {
+     "d": "2026-12-01",
+     "n": 52
+    },
+    {
+     "d": "2026-12-03",
+     "n": 53
+    }
+   ]
+  },
+  "codes": [
+   {
+    "id": "cmx81jykm0",
+    "name": "bonux",
+    "hash": "629c30dd2b7611b35b7eda1ebc410910a9474d479485f696bfa9a22a2e190668",
+    "enc": {
+     "s": "z9y1WxB3YMqB06R2qedG+A==",
+     "i": "KRZaxFnc2WCz//qe",
+     "c": "Qs1xWk8+F4xp7pjTodjCSgm5quJ3We6znXJhmOXRJx7G7BHcNr2P8xccAx64BYv6m7Vn7rJCzm6CpgdUScpqInb6cXwz+2o/Ev7CPZ9hk5Z3pijuJu/h9bp3M2whiywRvjbqGypc290b3PmLUghs0d91YfKAtpo="
+    }
+   }
+  ],
+  "tiers": [
+   {
+    "id": "premium",
+    "name": "Premium",
+    "hash": "235e69a30b7d6cfcb1f43f217f91cd7f46831fcd070bcade45f6ffc4a645715a"
+   },
+   {
+    "id": "dieu",
+    "name": "Dieu",
+    "hash": "b22e6b8dc07725d882b99c3ddf432b016158478c663e341d0bd0b06462e17ea9"
+   },
+   {
+    "id": "vip",
+    "name": "VIP",
+    "hash": "2e81c80cbfacd32f00858525109a4222ed4ba1b20b0494f6c26f1e671b6e0ee2"
+   }
+  ],
+  "tiersOff": [],
+  "adminKey": null,
+  "accentHex": "#8b5cf6",
+  "videosTitle": "",
+  "shortsTitle": "",
+  "font": "modern",
+  "radius": "normal",
+  "avatarShape": "round",
+  "ctaVideosLabel": "",
+  "ctaRandomLabel": "",
+  "ctaSubLabel": "",
+  "footerText": "",
+  "cheatBtn": "hero",
+  "cheatLabel": "",
+  "premiumLabel": "",
+  "player": true,
+  "autoImport": true,
+  "streaming": {
+   "enabled": true,
+   "resume": true,
+   "myList": true,
+   "top10": true,
+   "forYou": true,
+   "liveCenter": true,
+   "programme": true,
+   "tv": true,
+   "univers": true,
+   "hero": ""
+  }
+ }
+}
