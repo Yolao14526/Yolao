@@ -48,7 +48,7 @@
   "previewDelay": 450,
   "previewStart": 8,
   "announce": {
-   "text": "VIDEO EN RETARD",
+   "text": "",
    "tone": "alerte"
   },
   "publishUrl": "",
