@@ -169,7 +169,7 @@
    "forYou": true,
    "liveCenter": true,
    "programme": true,
-   "tv": true,
+   "tv": false,
    "univers": true,
    "hero": ""
   },
