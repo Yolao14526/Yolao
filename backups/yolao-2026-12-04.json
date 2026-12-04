@@ -166,7 +166,7 @@
    "resume": true,
    "myList": true,
    "top10": true,
-   "forYou": true,
+   "forYou": false,
    "liveCenter": true,
    "programme": true,
    "tv": false,
