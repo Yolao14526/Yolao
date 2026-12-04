@@ -48,7 +48,7 @@
   "previewDelay": 450,
   "previewStart": 8,
   "announce": {
-   "text": "",
+   "text": "nouvelle video",
    "tone": "info"
   },
   "publishUrl": "",
