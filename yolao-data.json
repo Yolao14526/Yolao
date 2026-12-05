@@ -173,30 +173,7 @@
    "univers": true,
    "hero": ""
   },
-  "blocks": [
-   {
-    "on": true,
-    "title": "Info",
-    "text": "Sortie de la premier video (uniquement sur le site ) possiblement décaler a dimanche prochain",
-    "ico": "ℹ️",
-    "img": "",
-    "accent": "#3b82f6",
-    "bgAuto": true,
-    "bg": "#101018",
-    "fg": "",
-    "fs": 16,
-    "radius": 16,
-    "align": "left",
-    "width": "full",
-    "btnLabel": "",
-    "btnUrl": "",
-    "place": "fl-tr",
-    "closable": false,
-    "from": "",
-    "to": "",
-    "id": "cb_mx9gxyo7"
-   }
-  ],
+  "blocks": [],
   "ytIgnored": [
    "AFRCfTwGA_8"
   ]
