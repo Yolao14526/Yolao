@@ -27,31 +27,7 @@
    "action": "yes"
   }
  ],
- "teasers": [
-  {
-   "id": 1795975034488,
-   "created": 1795975034488,
-   "title": "Première Video (Uniquement sur le site)",
-   "description": "",
-   "at": "2026-12-13T19:00:00.000Z",
-   "image": "",
-   "link": "",
-   "linkLabel": "Regarder",
-   "badge": "Événement",
-   "endText": "C’est parti !",
-   "place": "hero",
-   "style": "event",
-   "color": "#ff4d6d",
-   "endMode": "live",
-   "ctaNow": false,
-   "live": false,
-   "enabled": true,
-   "repeat": "",
-   "showCount": true,
-   "chrono": false,
-   "tier": ""
-  }
- ],
+ "teasers": [],
  "settings": {
   "lock": {
    "type": "maintenance",
