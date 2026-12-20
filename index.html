@@ -1538,39 +1538,371 @@ main .stream-top10 .card:hover::before{transform:scale(1.07);-webkit-text-stroke
 }
 
 </style>
+<style id="yolao-warp-css">
+/* ============ NAVIGATION · MONDES & VAISSEAU ============ */
+/* chaque onglet = une petite planète qui tourne (couleurs du thème) */
+#tbLinks{--w1:var(--violet);--w2:var(--cyan)}
+#tbLinks>a:nth-of-type(2){--w1:var(--cyan);--w2:#6366f1}
+#tbLinks>a:nth-of-type(3){--w1:#ec4899;--w2:var(--violet)}
+#tbLinks>a:nth-of-type(4){--w1:#a78bfa;--w2:var(--cyan)}
+#tbLinks>a:nth-of-type(5){--w1:#67e8f9;--w2:#7c3aed}
+#tbLinks .tb-more{--w1:#a78bfa;--w2:#f0abfc}
+#tbLinks>a::before,#tbLinks .tb-more>summary::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;vertical-align:-1px;border-radius:50%;opacity:.72;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 32%),radial-gradient(circle at 74% 80%,rgba(3,2,12,.78),rgba(3,2,12,0) 64%),linear-gradient(90deg,var(--w1),var(--w2) 50%,var(--w1));
+  background-size:100% 100%,100% 100%,22px 100%;background-repeat:no-repeat,no-repeat,repeat-x;
+  animation:orbSpin 7s linear infinite;transition:opacity .25s,transform .35s var(--ease),box-shadow .35s}
+@keyframes orbSpin{to{background-position:0 0,0 0,22px 0}}
+#tbLinks>a:hover::before,#tbLinks>a.on::before,#tbLinks .tb-more>summary:hover::before{opacity:1;transform:scale(1.22);box-shadow:0 0 10px color-mix(in srgb,var(--w1) 80%,transparent)}
+
+/* onglet choisi : mis en avant pendant le voyage */
+.warp-sel{color:#fff!important;text-shadow:0 0 14px color-mix(in srgb,var(--cyan) 80%,transparent)}
+#tbLinks>a.warp-sel::before{opacity:1;transform:scale(1.6);box-shadow:0 0 16px var(--w2),0 0 4px #fff}
+.warp-hit{animation:warpHit .5s var(--ease)}
+@keyframes warpHit{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 18px #fff,0 0 36px var(--cyan)}100%{text-shadow:0 0 14px color-mix(in srgb,var(--cyan) 80%,transparent)}}
+
+/* poussière d'étoiles qui défile dans la barre */
+@media(min-width:1101px){
+  #tbLinks::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.55;
+    background:radial-gradient(1px 1px at 14% 32%,#fff,transparent),radial-gradient(1px 1px at 41% 76%,#a5f3fc,transparent),radial-gradient(1.2px 1.2px at 67% 24%,#fff,transparent),radial-gradient(1px 1px at 90% 70%,#c4b5fd,transparent);
+    background-size:260px 100%;animation:navStars 18s linear infinite}
+}
+@keyframes navStars{to{background-position:-260px 0}}
+
+/* calque du voyage (créé à la demande, jamais actif au repos) */
+.warp-cv{position:fixed;inset:0;width:100%;height:100%;z-index:72;pointer-events:none}
+.warp-land{animation:warpLand .55s ease-out}
+@keyframes warpLand{from{filter:brightness(1.55) saturate(1.35)}to{filter:none}}
+@media(prefers-reduced-motion:reduce){#tbLinks::before,#tbLinks>a::before,#tbLinks .tb-more>summary::before{animation:none}}
+</style>
+<style id="yolao-nf-menu">
+#streamMyList{display:none!important}
+.tb-brand img{display:none}
+.tb-logo{font-family:var(--f-display,Impact,sans-serif);font-weight:400;font-size:clamp(1.9rem,2.6vw,2.5rem);letter-spacing:.07em;line-height:.9;display:inline-flex;flex-direction:column;background:linear-gradient(180deg,#fff 0,#c4b5fd 45%,#8b5cf6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(139,92,246,.55));transition:filter .3s}
+.tb-logo small{font:800 .42rem/1 system-ui,sans-serif;letter-spacing:.62em;margin-top:5px;color:#22d3ee;-webkit-text-fill-color:#22d3ee}
+.tb-brand:hover .tb-logo{filter:drop-shadow(0 0 22px rgba(34,211,238,.7))}
+.tb-pick{display:inline-flex;gap:6px;align-items:center;padding:8px 15px;font:inherit;font-size:.85rem;font-weight:800;color:#fff;cursor:pointer;border-radius:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);transition:.25s}
+.tb-pick:hover{background:linear-gradient(90deg,#8b5cf6,#22d3ee);border-color:transparent;transform:translateY(-1px);box-shadow:0 8px 26px rgba(139,92,246,.45)}
+@media(max-width:900px){.tb-pick span{display:none}}
+#navList{position:relative}#navList.hot::after{content:"";position:absolute;top:2px;right:-8px;width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee}
+/* Intro */
+#yIntro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#000;overflow:hidden;transition:opacity .7s .1s,visibility .8s}
+#yIntro.out{opacity:0;visibility:hidden}
+#yIntro .ring{position:absolute;width:min(90vw,900px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,#8b5cf6,#22d3ee,transparent 60%);filter:blur(70px);opacity:0;animation:yRing 3.4s ease-out .2s forwards}
+#yIntro .word{position:relative;display:flex;gap:.04em;font-family:var(--f-display,Impact,sans-serif);font-size:clamp(4.2rem,17vw,12rem);line-height:1;letter-spacing:.04em;color:#fff}
+#yIntro .word span{display:inline-block;opacity:0;transform:scale(2.6) translateY(30px);filter:blur(22px);background:linear-gradient(180deg,#fff,#c4b5fd 50%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:yLet .9s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.45s + var(--i)*.13s)}
+#yIntro .word::after{content:"";position:absolute;top:-10%;bottom:-10%;width:12%;left:-20%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);mix-blend-mode:overlay;animation:ySweep 1.1s ease-in-out 1.75s forwards}
+#yIntro .sub{position:absolute;top:calc(50% + clamp(2.6rem,9vw,6.4rem));font:800 clamp(.7rem,2.2vw,1.25rem)/1 system-ui,sans-serif;letter-spacing:0;color:#22d3ee;opacity:0;animation:ySub 1.4s ease-out 1.5s forwards}
+#yIntro .skip{position:absolute;right:20px;bottom:20px;padding:8px 16px;font:700 .8rem system-ui;color:#bbb;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:99px;cursor:pointer}
+@keyframes yLet{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes ySweep{to{left:115%}}
+@keyframes ySub{from{opacity:0;letter-spacing:0}to{opacity:1;letter-spacing:.9em}}
+@keyframes yRing{0%{opacity:0;transform:rotate(0) scale(.5)}40%{opacity:.8}100%{opacity:.35;transform:rotate(200deg) scale(1.15)}}
+/* My List page */
+#yList{position:fixed;inset:0;z-index:9000;overflow:auto;background:rgba(5,5,10,.97);backdrop-filter:blur(18px);padding:clamp(76px,9vw,110px) clamp(16px,4vw,60px) 60px;opacity:0;visibility:hidden;transform:scale(1.02);transition:.35s}
+#yList.on{opacity:1;visibility:visible;transform:none}
+#yList header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+#yList h2{margin:0;font-family:var(--f-display,Impact,sans-serif);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:.05em;line-height:1}
+.yl-tabs{display:flex;gap:6px}.yl-tabs button{padding:9px 20px;font:inherit;font-weight:800;color:#aaa;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.yl-tabs button.on{color:#fff;border-bottom-color:#8b5cf6}
+.yl-x{position:fixed;top:18px;right:22px;width:44px;height:44px;border-radius:50%;font-size:1.3rem;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);cursor:pointer;z-index:2}
+.yl-x:hover{background:#8b5cf6}
+.yl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.yl-card{position:relative;border-radius:12px;overflow:hidden;background:#15151d;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;border:0;color:#fff;padding:0;font:inherit}
+.yl-card:hover{transform:scale(1.05);box-shadow:0 16px 40px rgba(139,92,246,.4);z-index:1}
+.yl-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.yl-card.short img{aspect-ratio:9/12}
+.yl-card b{display:block;padding:10px 12px;font-size:.9rem;line-height:1.25}
+.yl-empty{display:grid;place-items:center;gap:10px;padding:90px 20px;text-align:center;color:#aaa}
+.yl-empty i{font-style:normal;font-size:3rem}.yl-empty strong{color:#fff;font-size:1.3rem}
+body.yl-open{overflow:hidden}
+@media(max-width:700px){.tb-logo{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){#yIntro *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<style id="yolao-nf-admin">
+/* Studio Yolao façon plateforme de streaming */
+.modal.studio-modal{background:#0b0b10;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 120px #000}
+.studio-modal .side{background:linear-gradient(180deg,#000,#0b0b12);border-right:1px solid rgba(255,255,255,.06)}
+.studio-modal .side button,.studio-modal .side a{border-radius:0 10px 10px 0;border-left:3px solid transparent;font-weight:700;letter-spacing:.01em;transition:.2s}
+.studio-modal .side button:hover{background:rgba(255,255,255,.06);padding-left:20px}
+.studio-modal .side button.on,.studio-modal .side button[aria-current]{background:linear-gradient(90deg,rgba(139,92,246,.35),transparent);border-left-color:#8b5cf6;color:#fff}
+.studio-modal .main{background:radial-gradient(70% 40% at 80% 0,rgba(139,92,246,.18),transparent 70%),#0b0b10}
+.studio-modal h3{font-family:var(--f-display,Impact,sans-serif);font-weight:400;letter-spacing:.05em;font-size:1.9rem}
+.studio-modal .btn.primary{background:linear-gradient(90deg,#8b5cf6,#22d3ee);border:0;color:#fff;font-weight:800;border-radius:6px;box-shadow:0 8px 24px rgba(139,92,246,.4)}
+.studio-modal .btn.primary:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.studio-modal input:not([type=file]):not([type=checkbox]),.studio-modal select,.studio-modal textarea{background:#15151d;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff}
+.studio-modal input:focus,.studio-modal select:focus,.studio-modal textarea:focus{outline:0;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.3)}
+/* Import depuis l'ordinateur : grande zone façon « glisser une vidéo » */
+.studio-modal input#f-file{display:block;width:100%;padding:34px 16px;text-align:center;color:#bbb;cursor:pointer;border:2px dashed rgba(139,92,246,.6);border-radius:16px;background:radial-gradient(80% 140% at 50% 0,rgba(139,92,246,.18),transparent),#12121a;transition:.25s}
+.studio-modal input#f-file:hover{border-color:#22d3ee;background-color:#16161f}
+.studio-modal input#f-file::file-selector-button{margin-right:14px;padding:10px 20px;font:inherit;font-weight:800;color:#fff;cursor:pointer;border:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.studio-modal label[for=f-file]{font-weight:800;font-size:1.02rem;color:#fff}
+/* Finitions des onglets du site */
+.hero-cta .btn-glow:first-child{background:#fff;color:#0b0b10;border-color:#fff}
+.hero-cta .btn-glow:first-child:hover{background:#e5e5e5}
+.footer{background:#000;border-top:1px solid rgba(255,255,255,.06)}
+</style>
+<style id="yolao-nf-look">
+/* Look Netflix : fond noir uni, accueil épuré */
+:root{--bg:#141414}
+html,body{background:#141414!important}
+.glow,.grain{display:none!important}
+#ctaRandom,#ctaPick,.hero .avatar,.hero #socials,.hero #heroStats,.hero-stats,.hero #tagline,.hero .tagline,.hero .avatar-wrap{display:none!important}
+.hero{min-height:min(88vh,760px);display:flex;align-items:flex-end;padding-bottom:clamp(60px,9vw,130px)}
+.hero::before{background-image:linear-gradient(90deg,#141414 0,rgba(20,20,20,.75) 32%,transparent 70%),linear-gradient(0deg,#141414 0,transparent 38%),var(--stream-hero,linear-gradient(135deg,#1a0f33,#171717 43%,#060606))!important}
+.hero h1,.hero #nameLink{font-family:var(--f-display,Impact,sans-serif);font-weight:400;font-size:clamp(2.8rem,7vw,6rem);letter-spacing:.03em;line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.hero #heroDesc{max-width:540px;font-size:clamp(1rem,1.5vw,1.25rem);color:#e5e5e5;text-shadow:0 2px 12px #000}
+.hero-cta .btn-glow{border-radius:6px;font-size:1.05rem;padding:12px 28px}
+.hero-cta .btn-glow.alt{background:rgba(109,109,110,.7);color:#fff;border-color:transparent}
+.hero-cta .btn-glow.alt:hover{background:rgba(109,109,110,.45)}
+.topbar{background:linear-gradient(180deg,rgba(0,0,0,.85),transparent)!important}
+.topbar.scrolled,.topbar.open{background:#141414!important}
+#tbLinks .tb-wtw{color:#fff;font-weight:800;padding:6px 14px;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);box-shadow:0 4px 18px rgba(139,92,246,.45)}
+#tbLinks .tb-wtw::before,#tbLinks .tb-wtw::after{display:none}
+#tbLinks .tb-wtw:hover{filter:brightness(1.12)}
+#streamHome .stream-section{padding-bottom:30px}
+main .block{background:none}
+</style>
+<style id="yolao-nf-colors">
+/* Une couleur d'ambiance par rangée / section */
+#streamHome>section:nth-child(6n+1),main>section:nth-of-type(6n+1){--ac:#8b5cf6;--ac2:#22d3ee}
+#streamHome>section:nth-child(6n+2),main>section:nth-of-type(6n+2){--ac:#ff4d6d;--ac2:#ff9e4d}
+#streamHome>section:nth-child(6n+3),main>section:nth-of-type(6n+3){--ac:#22d3ee;--ac2:#34d399}
+#streamHome>section:nth-child(6n+4),main>section:nth-of-type(6n+4){--ac:#f59e0b;--ac2:#ff4d6d}
+#streamHome>section:nth-child(6n+5),main>section:nth-of-type(6n+5){--ac:#ec4899;--ac2:#8b5cf6}
+#streamHome>section:nth-child(6n),main>section:nth-of-type(6n){--ac:#3b82f6;--ac2:#22d3ee}
+main .block h2::before,.stream-head h2::before{background:linear-gradient(180deg,var(--ac,#8b5cf6),var(--ac2,#22d3ee))!important;box-shadow:0 0 20px var(--ac,#8b5cf6)!important}
+.stream-head h2::after{color:var(--ac,#a78bfa)!important}
+.stream-section,main .block{position:relative}
+.stream-section::before,main .block::before{content:"";position:absolute;left:-10%;top:0;width:60%;height:100%;background:radial-gradient(50% 60% at 20% 20%,color-mix(in srgb,var(--ac,#8b5cf6) 16%,transparent),transparent 70%);pointer-events:none;z-index:0}
+.stream-section>*,main .block>*{position:relative;z-index:1}
+/* Cartes */
+.card{border-radius:12px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card:hover{box-shadow:0 18px 50px color-mix(in srgb,var(--ac,#8b5cf6) 55%,transparent),0 0 0 2px color-mix(in srgb,var(--ac,#8b5cf6) 70%,transparent)!important}
+.thumb{border-radius:12px 12px 0 0}
+.stream-list-btn{background:rgba(0,0,0,.65)!important}.stream-list-btn.on{background:linear-gradient(90deg,var(--ac,#8b5cf6),var(--ac2,#22d3ee))!important;border-color:transparent!important;color:#fff!important}
+.stream-progress{background:linear-gradient(90deg,var(--ac,#8b5cf6) 0,var(--ac2,#22d3ee) var(--p),rgba(255,255,255,.22) var(--p))!important}
+/* Filtres, étiquettes, recherche */
+.tagbar .chip,.chips .chip{border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-weight:700;transition:.2s}
+.tagbar .chip:hover,.chips .chip:hover{border-color:var(--ac,#8b5cf6);transform:translateY(-2px)}
+.tagbar .chip.on,.chips .chip.on{background:linear-gradient(90deg,#8b5cf6,#22d3ee);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(139,92,246,.45)}
+.search,.tb-search input{border-radius:99px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important}
+.search:focus,.tb-search input:focus{border-color:#22d3ee!important;box-shadow:0 0 0 3px rgba(34,211,238,.25)!important;outline:0}
+/* Menu */
+#tbLinks>a,#tbLinks .tb-more>summary{font-weight:700;transition:color .2s}
+#tbLinks>a.on{color:#fff}
+#tbLinks>a.on::after{content:"";display:block;height:3px;margin-top:4px;border-radius:3px;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.tb-panel,.bell-panel{background:rgba(10,10,16,.96)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:14px!important;backdrop-filter:blur(20px);box-shadow:0 24px 70px #000!important}
+.tb-tool:hover,.tb-panel a:hover{background:linear-gradient(90deg,rgba(139,92,246,.3),rgba(34,211,238,.15))!important;border-radius:8px}
+/* Prochainement, annonces, playlists, à propos */
+.teasers>*,.nw-grid>*{border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,color-mix(in srgb,var(--ac,#8b5cf6) 28%,#0f0f18),#0f0f18 70%);transition:transform .3s,box-shadow .3s}
+.teasers>*:hover,.nw-grid>*:hover{transform:translateY(-6px);box-shadow:0 20px 50px color-mix(in srgb,var(--ac,#8b5cf6) 45%,transparent)}
+#aboutSection p{font-size:1.1rem;line-height:1.7;color:#d4d4d8;border-left:4px solid var(--ac,#8b5cf6);padding-left:18px}
+/* Fenêtres : Ma liste, Je regarde quoi ?, collections */
+#yList{background:radial-gradient(60% 40% at 15% 0,rgba(139,92,246,.28),transparent 70%),radial-gradient(50% 40% at 90% 100%,rgba(34,211,238,.2),transparent 70%),rgba(8,8,12,.98)}
+#yList h2,#picker h2,#picker h3{background:linear-gradient(90deg,#fff,#c4b5fd 50%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yl-card:hover{box-shadow:0 16px 40px rgba(34,211,238,.4)}
+#picker .modal,.hub-box{background:radial-gradient(70% 50% at 50% 0,rgba(139,92,246,.25),transparent 70%),#0e0e15!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important}
+#picker .chip.on,.hub-tabs button.on{background:linear-gradient(90deg,#8b5cf6,#22d3ee)!important;color:#fff!important;border-color:transparent!important}
+.btn-glow{background:linear-gradient(90deg,#8b5cf6,#22d3ee)}.hero-cta .btn-glow:first-child{background:#fff!important;color:#0b0b10!important}.hero-cta .btn-glow.alt{background:rgba(109,109,110,.7)!important}
+.btn-glow.alt{background:rgba(255,255,255,.12)}
+.footer{background:linear-gradient(180deg,#141414,#000);border-top:1px solid rgba(139,92,246,.35)}
+::selection{background:#8b5cf6;color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#8b5cf6,#22d3ee);border-radius:9px}::-webkit-scrollbar-track{background:#0a0a0f}
+</style>
+<style id="yolao-nf-tabs">
+/* ===== Onglets du menu : animés ===== */
+#tbLinks{gap:4px!important;padding:6px!important;background:rgba(12,12,20,.72)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 16px 50px rgba(0,0,0,.6),0 0 0 1px rgba(139,92,246,.12),inset 0 1px 0 rgba(255,255,255,.12)!important}
+#tbLinks::before{display:none!important}
+#tbLinks>a,#tbLinks .tb-more>summary{display:inline-flex;align-items:center;padding:11px 20px!important;font-size:.9rem!important;letter-spacing:.02em!important;color:#c9c6e0!important;overflow:hidden;cursor:pointer;transition:color .25s,transform .3s cubic-bezier(.2,.9,.3,1.4),text-shadow .3s!important}
+/* icônes à la place des petites planètes */
+#tbLinks>a::before,#tbLinks .tb-more>summary::before{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;border-radius:0!important;opacity:.85!important;margin-right:8px!important;font-size:1rem;line-height:1;filter:saturate(.7);transform:none!important;transition:transform .35s cubic-bezier(.2,.9,.3,1.6),filter .3s}
+#tbLinks>a[href="#top"]::before{content:"🏠"}
+#tbLinks>a[href="#videosSection"]::before{content:"🎬"}
+#tbLinks>a[href="#shortsSection"]::before{content:"⚡"}
+#tbLinks>#navNews::before{content:"📣"}
+#tbLinks>#navList::before{content:"❤️"}
+#tbLinks .tb-more>summary::before{content:"🧭"}
+/* survol : l'onglet se soulève, l'icône rebondit, le texte devient lumineux, un trait se déploie */
+#tbLinks>a:hover,#tbLinks .tb-more>summary:hover{transform:translateY(-3px);color:#fff!important;text-shadow:0 0 18px rgba(167,139,250,.95)}
+#tbLinks>a:hover::before,#tbLinks .tb-more>summary:hover::before{transform:scale(1.35) rotate(-12deg)!important;filter:saturate(1.4) drop-shadow(0 0 8px rgba(34,211,238,.8));animation:tabHop .5s ease}
+@keyframes tabHop{0%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.4)}100%{transform:translateY(0) scale(1.35) rotate(-12deg)}}
+#tbLinks>a::after,#tbLinks .tb-more>summary::after{content:"";position:absolute;left:50%;bottom:5px;width:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#8b5cf6,#22d3ee,#ff4d6d);box-shadow:0 0 12px #22d3ee;transform:translateX(-50%);transition:width .35s cubic-bezier(.2,.9,.3,1)}
+#tbLinks>a:hover::after,#tbLinks .tb-more>summary:hover::after,#tbLinks>a.on::after{display:block!important;width:46%;margin:0!important;height:3px!important}
+/* reflet qui traverse l'onglet */
+#tbLinks>a{background-image:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%)!important;background-size:250% 100%;background-position:130% 0;background-repeat:no-repeat;transition:background-position .7s,color .25s,transform .3s cubic-bezier(.2,.9,.3,1.4)!important}
+#tbLinks>a:hover{background-position:-30% 0}
+#tbLinks>a.on{color:#fff!important}
+#tbLinks>a:active{transform:scale(.93)}
+/* « Je regarde quoi ? » : bouton vedette animé */
+#tbLinks>.tb-wtw{margin-left:4px;color:#fff!important;font-weight:800!important;background:linear-gradient(110deg,#8b5cf6,#ec4899,#22d3ee,#8b5cf6)!important;background-size:300% 100%!important;animation:wtwFlow 4s linear infinite;box-shadow:0 6px 24px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+#tbLinks>.tb-wtw::before{content:"✨"!important;display:inline-block!important;opacity:1!important;filter:none;animation:wtwSpark 2s ease-in-out infinite}
+#tbLinks>.tb-wtw::after{display:none!important}
+#tbLinks>.tb-wtw:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 36px rgba(236,72,153,.6);text-shadow:none}
+@keyframes wtwFlow{to{background-position:300% 0}}
+@keyframes wtwSpark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(25deg)}}
+/* Parcourir : flèche qui pivote + panneau qui glisse */
+#tbLinks .tb-more>summary{list-style:none}
+#tbLinks .tb-more[open]>summary::before{transform:rotate(180deg)!important}
+.tb-panel{animation:panelIn .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.tb-panel a{transition:padding .2s,background .2s}.tb-panel a:hover{padding-left:20px!important}
+@media(prefers-reduced-motion:reduce){#tbLinks *,#tbLinks{animation:none!important}}
+</style>
+<style id="yolao-nf-cine">
+/* Transition « cinéma » entre les onglets */
+.cine{position:fixed;inset:0;z-index:72;pointer-events:none;visibility:hidden}
+.cine.on{visibility:visible}
+.cine i{position:absolute;left:0;right:0;height:51%;background:#000;transition:transform .26s cubic-bezier(.7,0,.3,1)}
+.cine i:first-child{top:0;transform:translateY(-100%);border-bottom:2px solid transparent;box-shadow:0 2px 0 #22d3ee,0 6px 26px #8b5cf6}
+.cine i:nth-child(2){bottom:0;transform:translateY(100%);box-shadow:0 -2px 0 #8b5cf6,0 -6px 26px #22d3ee}
+.cine.close i{transform:none}
+.cine.open i:first-child{transform:translateY(-100%)}.cine.open i:nth-child(2){transform:translateY(100%)}
+.cine b{position:absolute;left:50%;top:50%;width:0;height:0;margin:-34px 0 0 -26px;border-style:solid;border-width:34px 0 34px 58px;border-color:transparent transparent transparent #fff;opacity:0;filter:drop-shadow(0 0 22px #8b5cf6) drop-shadow(0 0 40px #22d3ee);transform:scale(.5)}
+.cine.close b{animation:cinePlay .4s ease-out forwards}
+@keyframes cinePlay{0%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.9)}}
+.warp-land{animation:cineLand .6s ease-out}
+@keyframes cineLand{from{opacity:.4;transform:scale(1.03);filter:brightness(1.5)}to{opacity:1;transform:none;filter:none}}
+</style>
+<style id="yolao-nf-bg">
+html{background:#0a0a0f!important}body{background:transparent!important}
+.nfbg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 50% -10%,#1b1030 0,#0e0e16 45%,#07070b 100%)}
+.nfbg i{position:absolute;display:block}
+.nfbg .b1,.nfbg .b2,.nfbg .b3{border-radius:50%;filter:blur(90px);will-change:transform}
+.nfbg .b1{width:55vw;height:55vw;left:-15vw;top:-20vw;background:rgba(139,92,246,.42);animation:nfA 22s ease-in-out infinite alternate}
+.nfbg .b2{width:48vw;height:48vw;right:-14vw;top:10vh;background:rgba(229,9,20,.26);animation:nfB 26s ease-in-out infinite alternate}
+.nfbg .b3{width:50vw;height:50vw;left:25vw;bottom:-28vw;background:rgba(34,211,238,.26);animation:nfC 30s ease-in-out infinite alternate}
+.nfbg .beam{inset:-50%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 8%,rgba(255,255,255,.05) 12%,transparent 18% 42%,rgba(139,92,246,.09) 47%,transparent 53% 78%,rgba(34,211,238,.07) 83%,transparent 90%);animation:nfSpin 70s linear infinite}
+.nfbg .stars{inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 31% 68%,#c4b5fd,transparent),radial-gradient(1.6px 1.6px at 58% 14%,#fff,transparent),radial-gradient(1px 1px at 77% 52%,#a5f3fc,transparent),radial-gradient(1.2px 1.2px at 90% 84%,#fff,transparent),radial-gradient(1px 1px at 44% 90%,#fff,transparent),radial-gradient(1.2px 1.2px at 5% 75%,#e9d5ff,transparent);background-size:520px 520px;animation:nfTw 6s ease-in-out infinite alternate;opacity:.7}
+.nfbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,.55),transparent 22%,transparent 70%,rgba(7,7,11,.85))}
+@keyframes nfA{to{transform:translate(18vw,14vh) scale(1.2)}}
+@keyframes nfB{to{transform:translate(-16vw,10vh) scale(1.15)}}
+@keyframes nfC{to{transform:translate(-14vw,-12vh) scale(1.25)}}
+@keyframes nfSpin{to{transform:rotate(360deg)}}
+@keyframes nfTw{from{opacity:.35}to{opacity:.9}}
+/* le haut de page laisse voir le fond */
+.hero{background:transparent!important}
+.hero::before{background-image:linear-gradient(90deg,rgba(8,8,12,.7) 0,rgba(8,8,12,.3) 40%,transparent 75%),linear-gradient(0deg,rgba(8,8,12,.9) 0,transparent 40%),var(--stream-hero,none)!important}
+main .block,.stream-section{background:none!important}
+@media(prefers-reduced-motion:reduce){.nfbg *{animation:none!important}}
+</style>
+<style id="yolao-nf-space">
+.nfbg .stars{display:none}
+#nfSpace{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<style id="yolao-nf-unify">
+/* Un seul fond pour toute la page : celui de l'espace étoilé */
+.hero,.hero-bg,#heroBg{background:none!important}
+.hero-bg::before,.hero-bg::after{display:none!important}
+.hero::before{background:linear-gradient(90deg,rgba(5,5,10,.6) 0,rgba(5,5,10,.25) 38%,transparent 70%)!important}
+/* si une vidéo est mise en avant, son image se fond dans l'espace */
+.hero-bg{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 45%);mask-image:linear-gradient(0deg,transparent 0,#000 45%)}
+.hero-bg img{opacity:.85}
+/* plus de halos en rectangles derrière les rangées */
+.stream-section::before,main .block::before{display:none!important}
+.stream-section,main .block,main,#streamHome,.footer{background:none!important}
+.footer{border-top:1px solid rgba(255,255,255,.08)}
+</style>
+<style id="yolao-nf-logo">
+/* Logo YOLAO : flotte dans l'espace, reflet qui défile, halo qui pulse */
+.tb-brand span,.hero .eyebrow .hero-logo,.hero-logo{background:linear-gradient(100deg,#fff 0%,#c4b5fd 20%,#22d3ee 40%,#fff 50%,#f472b6 65%,#8b5cf6 80%,#fff 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;animation:logoShine 5s linear infinite,logoFloat 4.5s ease-in-out infinite,logoGlow 3s ease-in-out infinite alternate}
+.tb-brand{position:relative;display:inline-flex;align-items:center}
+.tb-brand::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #22d3ee,0 0 22px 6px #8b5cf6;animation:logoOrbit 6s linear infinite;pointer-events:none}
+.tb-brand:hover span{animation-duration:1.5s,4.5s,3s}
+@keyframes logoShine{to{background-position:-300% 0}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-4px) rotate(.6deg)}}
+@keyframes logoGlow{from{filter:drop-shadow(0 0 6px rgba(139,92,246,.6))}to{filter:drop-shadow(0 0 20px rgba(34,211,238,.85))}}
+@keyframes logoOrbit{0%{transform:translate(-62px,-8px) scale(.5);opacity:.4}25%{transform:translate(0,-20px) scale(1);opacity:1}50%{transform:translate(62px,-8px) scale(.5);opacity:.4}75%{transform:translate(0,12px) scale(.3);opacity:.1}100%{transform:translate(-62px,-8px) scale(.5);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.tb-brand *,.tb-brand::after,}
+</style>
+<style id="yolao-nf-fx">
+/* Mode « Calme » (par défaut) : mouvements lents et doux */
+body.fx-calm .nfbg .b1{animation-duration:70s}body.fx-calm .nfbg .b2{animation-duration:85s}body.fx-calm .nfbg .b3{animation-duration:95s}
+body.fx-calm .nfbg .beam{animation-duration:240s;opacity:.5}
+body.fx-calm .tb-brand span,body.fx-calm .hero .eyebrow .hero-logo,body.fx-calm .hero-logo{animation:logoShine 12s linear infinite,logoGlow 6s ease-in-out infinite alternate!important}
+body.fx-calm .tb-brand::after{display:none}
+/* Mode « Désactivé » : plus aucun mouvement de fond */
+body.fx-off .nfbg i,body.fx-off .nfbg::after{animation:none!important}
+body.fx-off #nfSpace{display:none}
+body.fx-off .tb-brand span,body.fx-off .hero .eyebrow .hero-logo,body.fx-off .hero-logo{animation:none!important}
+body.fx-off .tb-brand::after{display:none}
+</style>
+<style id="yolao-nf-profiles">
+.pg{background:radial-gradient(70% 60% at 50% 40%,rgba(139,92,246,.22),transparent 70%),rgba(5,5,10,.55)!important;backdrop-filter:blur(2px)}
+.pg::before,.pg::after{display:none!important}
+.pg .pg-logo{font-family:var(--f-display,Impact,sans-serif);font-size:clamp(2.2rem,4vw,3rem)!important;letter-spacing:.16em!important;background:linear-gradient(100deg,#fff,#c4b5fd 30%,#22d3ee 55%,#f472b6 80%,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:logoShine 8s linear infinite;filter:drop-shadow(0 0 16px rgba(139,92,246,.7))}
+.pg h2{font-family:var(--f-display,Impact,sans-serif)!important;font-weight:400!important;font-size:clamp(2rem,5vw,3.6rem)!important;letter-spacing:.08em!important;background:linear-gradient(90deg,#fff,#c4b5fd 50%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:pgUp .7s cubic-bezier(.2,.9,.3,1) both}
+.pg-list{gap:clamp(18px,3vw,38px)!important}
+.pg-card{animation:pgUp .7s cubic-bezier(.2,.9,.3,1) both;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)!important}
+.pg-card:nth-child(2){animation-delay:.08s}.pg-card:nth-child(3){animation-delay:.16s}.pg-card:nth-child(4){animation-delay:.24s}.pg-card:nth-child(5){animation-delay:.32s}
+.pg-card .pg-av{width:clamp(110px,16vw,160px)!important;height:clamp(110px,16vw,160px)!important;border-radius:26px!important;font-size:clamp(3rem,6vw,4.6rem)!important;border:3px solid transparent;box-shadow:0 12px 40px rgba(0,0,0,.6);transition:box-shadow .35s,border-color .35s,transform .35s}
+.pg-card:hover{transform:translateY(-10px) scale(1.08)}
+.pg-card:hover .pg-av{border-color:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.5),0 20px 60px rgba(34,211,238,.55),0 0 80px rgba(139,92,246,.6)}
+.pg-card b{margin-top:14px;font-size:1.05rem;color:#c9c6e0;transition:color .25s,letter-spacing .25s}
+.pg-card:hover b{color:#fff;letter-spacing:.06em}
+.pg-card.add .pg-av{border:2px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.04)!important;box-shadow:none}
+.pg-card.add:hover .pg-av{border-color:#22d3ee;background:rgba(34,211,238,.1)!important}
+.pg-btn{border-radius:99px!important;padding:12px 30px!important;letter-spacing:.14em;font-weight:800;transition:.25s}
+.pg-btn:hover{background:linear-gradient(90deg,#8b5cf6,#22d3ee)!important;border-color:transparent!important;color:#fff!important;transform:translateY(-2px)}
+@keyframes pgUp{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+</style>
+<style id="yolao-nf-profbg">
+/* Fond de l'écran « Qui regarde ? » : scène de cinéma en 3D */
+.pg{position:fixed;overflow:hidden!important;background:
+ radial-gradient(55% 45% at 50% 32%,rgba(139,92,246,.42),transparent 72%),
+ radial-gradient(38% 38% at 12% 88%,rgba(229,9,20,.28),transparent 72%),
+ radial-gradient(38% 38% at 90% 82%,rgba(34,211,238,.3),transparent 72%),
+ linear-gradient(180deg,rgba(6,6,12,.55),rgba(6,6,12,.78))!important}
+.pg>*{position:relative;z-index:2}
+/* sol quadrillé qui avance doucement vers toi */
+.pg::before{display:block!important;content:"";position:absolute;left:-60%;right:-60%;bottom:-2%;height:58%;z-index:0;pointer-events:none;
+ background:linear-gradient(rgba(139,92,246,.65) 2px,transparent 2px) 0 0/100% 70px,linear-gradient(90deg,rgba(34,211,238,.55) 2px,transparent 2px) 0 0/70px 100%;
+ transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
+ -webkit-mask-image:linear-gradient(0deg,#000 5%,transparent 85%);mask-image:linear-gradient(0deg,#000 5%,transparent 85%);
+ animation:pgGrid 5s linear infinite;filter:drop-shadow(0 0 8px rgba(139,92,246,.8))}
+/* faisceaux de projecteurs qui se balancent */
+.pg::after{display:block!important;content:"";position:absolute;inset:-30% -10% 20%;z-index:1;pointer-events:none;
+ background:conic-gradient(from 160deg at 28% -8%,transparent 0 6%,rgba(196,181,253,.16) 9%,transparent 14%),conic-gradient(from 200deg at 72% -8%,transparent 0 6%,rgba(103,232,249,.14) 9%,transparent 14%);
+ filter:blur(6px);transform-origin:50% 0;animation:pgSway 12s ease-in-out infinite alternate}
+@keyframes pgGrid{to{background-position:0 70px,0 0}}
+@keyframes pgSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+body.fx-off .pg::before,body.fx-off .pg::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.pg::before,.pg::after{animation:none!important}}
+</style>
 </head>
 <body>
-  <div class="glow glow-a"></div>
+  <div id="yIntro" aria-hidden="true"><div class="ring"></div><div class="word" id="yWord"></div><div class="sub">S T R E A M I N G</div><button class="skip" id="ySkip" type="button">Passer ›</button></div>
+<div id="yList" role="dialog" aria-modal="true" aria-label="Ma liste"><button class="yl-x" id="ylX" type="button" aria-label="Fermer">✕</button><header><h2>Ma liste</h2><div class="yl-tabs"><button type="button" data-t="list" class="on">Ma sélection</button><button type="button" data-t="liked">Vidéos aimées</button></div></header><div id="ylBody"></div></div>
+<div class="nfbg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="beam"></i><canvas id="nfSpace"></canvas></div><div class="glow glow-a"></div>
   <div class="glow glow-b"></div>
   <div class="grain"></div>
 
   <div class="announce" id="announce" hidden></div>
   <div class="evslot" id="slot-top"></div>
   <div class="topbar" id="topbar">
-    <a class="tb-brand" href="#top"><img id="navAvatar" alt=""><span>Yolao</span></a>
+    <a class="tb-brand" href="#top" aria-label="YOLO Streaming"><img id="navAvatar" alt="" hidden><span class="tb-logo">YOLO<small>STREAMING</small></span></a>
     <nav class="tb-links" id="tbLinks" aria-label="Menu principal">
       <a href="#top" data-s="top">Accueil</a>
       <a href="#videosSection" data-s="videosSection">Vidéos</a>
       <a href="#shortsSection" data-s="shortsSection">Shorts</a>
       <a href="#newsSection" data-s="newsSection" id="navNews" hidden>Annonces</a>
       <a href="#streamMyList" data-s="streamMyList" id="navList">Ma liste</a>
-      <details class="tb-more"><summary>Plus</summary><div class="tb-panel">
+      <a href="#" id="tbWtw" class="tb-wtw">Je regarde quoi ?</a>
+      <details class="tb-more"><summary>Parcourir</summary><div class="tb-panel">
         <a href="#teasersSection" data-s="teasersSection">Prochainement</a>
         <a href="#replaysSection" data-s="replaysSection">Rediffusions live</a>
         <a href="#playlistsSection" data-s="playlistsSection">Playlists</a>
         <a href="#aboutSection" data-s="aboutSection">À propos</a>
         <a href="#pressSection" data-s="pressSection" hidden>Presse</a>
         <span class="tb-tools">
-        <button type="button" class="tb-tool" data-hub="fav" title="Mes favoris"><i aria-hidden="true">🔥</i><span>Mes favoris</span><em id="favCount" hidden></em></button>
-        <button type="button" class="tb-tool" data-hub="plan" title="Planning"><i aria-hidden="true">📅</i><span>Planning</span></button>
-        <button type="button" class="tb-tool" data-hub="secrets" title="Mes secrets"><i aria-hidden="true">🏆</i><span>Mes secrets</span></button>
-        <button type="button" class="tb-tool" data-hub="coll" title="Collection de cartes"><i aria-hidden="true">📖</i><span>Collection</span></button>
+        <button type="button" class="tb-tool" data-hub="fav"><i aria-hidden="true">🔥</i><span>Favoris</span><em id="favCount" hidden></em></button>
+        <button type="button" class="tb-tool" data-hub="plan"><i aria-hidden="true">📅</i><span>Planning</span></button>
+        <button type="button" class="tb-tool" data-hub="secrets"><i aria-hidden="true">🏆</i><span>Mes secrets</span></button>
+        <button type="button" class="tb-tool" data-hub="coll"><i aria-hidden="true">📖</i><span>Collection</span></button>
         <button type="button" class="tb-tool" id="themeBtn"><i aria-hidden="true">🎨</i><span></span></button>
       </span>
       </div></details>
     </nav>
     <div class="tb-right">
-      <div class="tb-search" id="tbSearch"><input id="navSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher une vidéo ou un Short"><button type="button" class="tb-ico" id="tbSearchBtn" aria-label="Rechercher">🔍</button></div>
+      <div class="tb-search" id="tbSearch"><input id="navSearch" type="search" placeholder="Titres, Shorts…" aria-label="Rechercher"><button type="button" class="tb-ico" id="tbSearchBtn" aria-label="Rechercher">🔍</button></div>
       <div class="tb-bell"><button type="button" class="tb-ico" id="bellBtn" aria-label="Notifications">🔔<em id="bellN" hidden></em></button><div class="bell-panel" id="bellPanel" hidden><b>Notifications</b><div id="bellList"></div></div></div>
       <a class="btn-glow tb-cta" id="navSub" target="_blank" rel="noopener">S’abonner</a>
       <button type="button" class="tb-prof" id="profBtn" aria-label="Changer de profil">👤</button>
@@ -2694,6 +3026,7 @@ async function likeGet(k) {
   const me = !!lsObj('yolao.lk')[k]; return { n: me ? 1 : 0, me };
 }
 async function likeSet(k, on) {
+  try { const m = lsObj('yolao.lk2'); if (on) m[k] = 1; else delete m[k]; lsSet('yolao.lk2', m); } catch { /* ignore */ }
   if (cmDb()) { await cmApi('/likes/' + k + '/' + cid(), on ? 'PUT' : 'DELETE', on ? true : undefined); return; }
   const o = lsObj('yolao.lk'); if (on) o[k] = 1; else delete o[k]; lsSet('yolao.lk', o);
 }
@@ -4550,7 +4883,7 @@ function showForm(item) {
   const up = el('input', { id: 'f-file', type: 'file', accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v' }), upMsg = el('small', { class: 'cm-msg' });
   up.addEventListener('change', async () => {
     const file = up.files[0]; if (!file) return;
-    if (file.size > 100 * 1000 * 1000) { upMsg.textContent = 'Fichier trop gros (100 Mo max). Compresse-le ou raccourcis-le.'; up.value = ''; return; }
+    if (file.size > 90 * 1024 * 1024) { upMsg.textContent = 'Fichier trop gros (90 Mo max). Compresse-le ou raccourcis-le.'; up.value = ''; return; }
     if (!ghReady()) { upMsg.textContent = 'Remplis d’abord « Publication GitHub » dans Réglages (une seule fois).'; up.value = ''; return; }
     up.disabled = true; upMsg.textContent = 'Envoi de la vidéo… (jusqu’à 1–2 min, ne ferme pas)';
     try {
@@ -4567,7 +4900,7 @@ function showForm(item) {
   const form = el('form', { 'data-view': 'item' },
     el('h3', { text: item ? 'Modifier' : ({ video: 'Ajouter une vidéo', replay: 'Ajouter une rediffusion live' }[tab] || 'Ajouter un Short') }),
     el('label', { for: 'f-title', text: 'Titre' }), f.title,
-    el('label', { for: 'f-file', text: '📁 Importer une vidéo depuis ton PC (mp4 conseillé, 100 Mo max)' }), up, upMsg,
+    el('label', { for: 'f-file', text: '📁 Importer une vidéo depuis ton PC (mp4 conseillé, 90 Mo max)' }), up, upMsg,
     el('label', { for: 'f-url', text: 'ou lien YouTube (rempli tout seul après un import)' }), f.url,
     el('label', { for: 'f-thumb', text: 'URL de la miniature (facultatif)' }), f.thumb,
     el('label', { for: 'f-date', text: 'Date' }), f.date,
@@ -4611,12 +4944,12 @@ function codesView(settings) {
     const url = el('input', { class: 'i-url', type: 'url', placeholder: 'Lien YouTube… ou importe un fichier ci-dessous', value: x ? x.url : '' });
     const it = el('div', { class: 'c-item', 'data-kind': kind, style: 'display:grid;gap:6px;margin:8px 0;padding:10px;border-radius:12px;background:rgba(255,255,255,.05)' },
       el('b', { text: kind === 'short' ? '📱 Short caché' : '🎬 Vidéo cachée' }), title, url,
-      el('label', { text: '📁 …ou depuis la galerie de ton PC (100 Mo max)' }), up, upMsg,
+      el('label', { text: '📁 …ou depuis la galerie de ton PC (90 Mo max)' }), up, upMsg,
       el('button', { type: 'button', class: 'btn small danger', text: 'Retirer', onclick: () => { it.remove(); formDirty = true; } }));
     it._thumb = x ? x.thumb || '' : ''; it._date = x ? x.date || '' : new Date().toISOString().slice(0, 10);
     up.addEventListener('change', async () => {
       const file = up.files[0]; if (!file) return;
-      if (file.size > 100 * 1000 * 1000) { upMsg.textContent = 'Fichier trop gros (100 Mo max).'; up.value = ''; return; }
+      if (file.size > 90 * 1024 * 1024) { upMsg.textContent = 'Fichier trop gros (90 Mo max).'; up.value = ''; return; }
       if (!ghReady()) { upMsg.textContent = 'Remplis d’abord « Publication GitHub » dans Réglages (une seule fois).'; up.value = ''; return; }
       up.disabled = true; upMsg.textContent = 'Envoi en cours… (jusqu’à 1–2 min, ne ferme pas)';
       try {
@@ -5525,7 +5858,7 @@ function profGate(mode) {
     root.append(el('h2', { text:'Ajouter un profil' }), av, inp, el('div', { class:'pg-emojis' }, ...emos), el('div', { class:'pg-actions' }, el('button', { type:'button', class:'pg-btn solid', text:'Enregistrer', onclick:ok }), el('button', { type:'button', class:'pg-btn', text:'Annuler', onclick:() => profGate() })));
     document.body.append(root); inp.focus(); return;
   }
-  const pick = (p) => { try { localStorage.setItem(PROF_KEY, p.id); } catch { /* ignore */ } root.remove(); syncProf(); renderPublic(); window.scrollTo(0, 0); };
+  const pick = (p) => { try { localStorage.setItem(PROF_KEY, p.id); } catch { /* ignore */ } root.remove(); syncProf(); renderPublic(); window.scrollTo(0, 0); if (window.yoloIntro) window.yoloIntro(); };
   const del = (p) => { if (!confirm('Supprimer le profil « ' + p.name + ' » et sa liste ?')) return; saveList(list.filter(x => x.id !== p.id)); try { localStorage.removeItem('yolao.streaming' + (p.id === 'moi' ? '' : '.' + p.id)); if (localStorage.getItem(PROF_KEY) === p.id) localStorage.removeItem(PROF_KEY); } catch { /* ignore */ } syncProf(); profGate('manage'); };
   const cards = list.map(p => el('button', { type:'button', class:'pg-card', onclick:() => mode === 'manage' ? del(p) : pick(p) }, el('span', { class:'pg-av', text:p.icon, style:'background:' + profColor(p) }), el('b', { text:p.name })));
   if (mode !== 'manage' && list.length < 5) cards.push(el('button', { type:'button', class:'pg-card add', onclick:() => profGate('new') }, el('span', { class:'pg-av', text:'＋' }), el('b', { text:'+ Ajouter un profil' })));
@@ -5850,7 +6183,7 @@ async function magicFromUrl() {
 }
 renderPublic();
 syncProf();
-if (streamCfg().profiles !== false && !curProf() && !isAdmin() && !document.body.classList.contains('locked')) profGate();
+if (streamCfg().profiles !== false && !isAdmin() && !document.body.classList.contains('locked')) profGate();
 arriveOnce();
 magicFromUrl();
 observeReveal();
@@ -5933,6 +6266,126 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
   }
 }catch(err){console.warn('Yolao Prestige : effets désactivés',err);}})();
 
+</script>
+<script id="yolao-nf-js">
+(function(){
+  /* >>> MUSIQUE : dépose ton fichier "intro.mp3" à côté de index.html (ou change ce chemin) <<< */
+  const INTRO_MUSIC = 'intro.mp3';
+  const $=(s)=>document.querySelector(s), tplNode=$('#yIntro'), TPL=tplNode.outerHTML; tplNode.remove();
+  window.yoloIntro=function(){
+    if(document.getElementById('yIntro'))return;
+    sessionStorage.setItem('yolao.intro','1');
+    const box=document.createElement('div');box.innerHTML=TPL;const intro=box.firstElementChild;document.body.append(intro);
+    const w=intro.querySelector('#yWord'); 'YOLO'.split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);w.append(s);});
+    let au=null; try{au=new Audio(INTRO_MUSIC);au.volume=.9;au.onerror=()=>{au=null};au.play().catch(()=>{});}catch(e){}
+    let done=false; const close=()=>{if(done)return;done=true;intro.classList.add('out');setTimeout(()=>intro.remove(),1000);if(au){const f=setInterval(()=>{au.volume=Math.max(0,au.volume-.1);if(au.volume<=.02){au.pause();clearInterval(f)}},80)}};
+    intro.querySelector('#ySkip').onclick=close; setTimeout(close,4300);
+  };
+  /* sans écran de profils (déjà choisi) : une seule fois par session */
+  if(!sessionStorage.getItem('yolao.intro')&&!document.getElementById('profGate'))window.yoloIntro();
+
+  /* My List */
+  const pg=$('#yList'), body=$('#ylBody'); let tab='list';
+  const lk=()=>{try{return {...JSON.parse(localStorage.getItem('yolao.lk')||'{}'),...JSON.parse(localStorage.getItem('yolao.lk2')||'{}')}}catch{return{}}};
+  function paint(){
+    const all=streamItems(), ids=new Set(streamList());
+    const items=tab==='list'?all.filter(i=>ids.has(streamId(i))):all.filter(i=>lk()[vkey(i)]);
+    body.replaceChildren();
+    if(!items.length){const e=document.createElement('div');e.className='yl-empty';e.innerHTML='<i>'+(tab==='list'?'＋':'♥')+'</i><strong>'+(tab==='list'?'Ta liste est vide':'Aucune vidéo aimée pour l’instant')+'</strong><span>'+(tab==='list'?'Clique sur « + Ma liste » sur une vidéo pour la retrouver ici.':'Aime une vidéo et elle apparaîtra ici.')+'</span>';body.append(e);return;}
+    const g=document.createElement('div');g.className='yl-grid';
+    items.forEach(it=>{const c=document.createElement('button');c.type='button';c.className='yl-card'+(it.kind==='short'?' short':'');const im=new Image();im.src=thumbOf(it);im.alt='';im.loading='lazy';const t=document.createElement('b');t.textContent=it.title||'';c.append(im,t);c.onclick=()=>{closeL();setTimeout(()=>(it.kind!=='short'&&typeof openSheet==='function'?openSheet(it,items):openPlayer(it,items)),250)};g.append(c)});
+    body.append(g);
+  }
+  function openL(t){tab=t||'list';pg.querySelectorAll('.yl-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));paint();pg.classList.add('on');document.body.classList.add('yl-open');}
+  function closeL(){pg.classList.remove('on');document.body.classList.remove('yl-open');}
+  pg.querySelectorAll('.yl-tabs button').forEach(b=>b.onclick=()=>openL(b.dataset.t));
+  $('#ylX').onclick=closeL; addEventListener('keydown',e=>{if(e.key==='Escape'&&pg.classList.contains('on'))closeL()});
+  document.addEventListener('click',e=>{const a=e.target.closest('#navList,#heroList');if(!a||a.id!=='navList')return;e.preventDefault();e.stopImmediatePropagation();document.getElementById('topbar')?.classList.remove('open');openL('list');},true);
+  document.addEventListener('click',e=>{const t=e.target.closest('#tbWtw');if(!t)return;e.preventDefault();e.stopImmediatePropagation();document.getElementById('topbar')?.classList.remove('open');$('#ctaPick').click();},true);
+  const mark=()=>{$('#navList').classList.toggle('hot',streamList().length>0)}; setInterval(()=>{try{mark()}catch(e){}},2500);
+  /* textes du hero en anglais */
+  const tr={'ctaVideos':'▶ Regarder','heroList':'＋ Ma liste','ctaSub':'S’abonner'};
+  const apply=()=>{for(const k in tr){const n=document.getElementById(k);if(n&&n.textContent.trim()!==tr[k]&&k!=='heroList')n.textContent=tr[k]} const p=$('#ctaPick');if(p)p.textContent='🎯 Je regarde quoi ?'};
+  setTimeout(apply,600);setTimeout(apply,2000);
+})();
+</script>
+<script id="yolao-cine-js">
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.createElement('div');c.className='cine';c.setAttribute('aria-hidden','true');c.innerHTML='<i></i><i></i><b></b>';document.body.appendChild(c);
+  let go=false,busy=false;
+  document.addEventListener('click',e=>{
+    if(go||busy||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const t=e.target.closest&&e.target.closest('#tbLinks a[data-s]');
+    if(!t||t.hidden||t.id==='navList'||t.id==='tbWtw')return;
+    e.preventDefault();e.stopImmediatePropagation();busy=true;
+    c.className='cine on';void c.offsetWidth;c.classList.add('close');
+    setTimeout(()=>{
+      const h=document.documentElement,sb=h.style.scrollBehavior;h.style.scrollBehavior='auto';
+      go=true;try{t.click();}finally{go=false;}
+      setTimeout(()=>{h.style.scrollBehavior=sb},120);
+      const sec=t.dataset.s&&document.getElementById(t.dataset.s);
+      if(sec&&!sec.hidden){sec.classList.remove('warp-land');void sec.offsetWidth;sec.classList.add('warp-land');setTimeout(()=>sec.classList.remove('warp-land'),700);}
+      c.className='cine on open';
+      setTimeout(()=>{c.className='cine';busy=false},300);
+    },300);
+  },true);
+})();
+</script>
+<script id="yolao-space-js">
+(function(){
+  const cv=document.getElementById('nfSpace');if(!cv)return;
+  const cx=cv.getContext('2d'),RMq=matchMedia('(prefers-reduced-motion:reduce)');
+  const KEY='yolao.space',MODES={calm:'Calme',full:'Intense',off:'Désactivé'};
+  const P={calm:{n:80,base:.0002,k:.3,max:.025,streak:.02,par:.4,a:.7},full:{n:230,base:.0007,k:1,max:.12,streak:.004,par:1,a:1}};
+  let mode='calm';try{const m=localStorage.getItem(KEY);if(MODES[m])mode=m;}catch(e){}
+  if(RMq.matches)mode='off';
+  let W,H,D=1,mx=0,my=0,tx=0,ty=0,vel=0,lastY=scrollY,running=false;
+  const COL=['255,255,255','196,181,253','165,243,252','255,255,255','244,114,182'],stars=[];
+  const mk=(s,far)=>{s.x=Math.random()*2-1;s.y=Math.random()*2-1;s.z=far?1:Math.random()*.95+.05;s.px=null;s.py=null;s.c=COL[Math.random()*COL.length|0];s.r=Math.random()*1.1+.4;return s;};
+  for(let i=0;i<230;i++)stars.push(mk({},false));
+  function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);}
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1;},{passive:true});
+  addEventListener('scroll',()=>{vel+=(scrollY-lastY)*.0016;lastY=scrollY;},{passive:true});
+  function frame(){
+    if(mode==='off'||document.hidden){running=false;return;}
+    const q=P[mode];
+    tx+=(mx-tx)*.04;ty+=(my-ty)*.04;
+    vel*=.9;vel=Math.max(-q.max,Math.min(q.max,vel));
+    const speed=q.base+vel*q.k,f=Math.min(W,H)*.62,ox=W/2-tx*W*.04*q.par,oy=H/2-ty*H*.04*q.par;
+    cx.clearRect(0,0,W,H);
+    for(let i=0;i<q.n;i++){const s=stars[i];
+      s.z-=speed;
+      if(s.z<=.02){mk(s,true);continue;}
+      if(s.z>1.02){mk(s,false);s.z=.03;continue;}
+      const k=f/s.z,x=ox+s.x*k-tx*(1-s.z)*50*q.par,y=oy+s.y*k-ty*(1-s.z)*34*q.par;
+      if(x<-50||x>W+50||y<-50||y>H+50){mk(s,true);continue;}
+      const a=Math.min(1,(1-s.z)*1.5+.12)*q.a,r=s.r*(1.2-s.z)*1.5;
+      if(s.px!==null&&Math.abs(vel)>q.streak){cx.strokeStyle='rgba('+s.c+','+a*.8+')';cx.lineWidth=r;cx.lineCap='round';cx.beginPath();cx.moveTo(s.px,s.py);cx.lineTo(x,y);cx.stroke();}
+      else{cx.fillStyle='rgba('+s.c+','+a+')';cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill();}
+      s.px=x;s.py=y;
+    }
+    requestAnimationFrame(frame);
+  }
+  function kick(){if(!running&&mode!=='off'){running=true;requestAnimationFrame(frame);}}
+  document.addEventListener('visibilitychange',kick);
+  const lab=()=>'Espace : '+MODES[mode];
+  function apply(){
+    document.body.classList.remove('fx-calm','fx-full','fx-off');document.body.classList.add('fx-'+mode);
+    if(mode==='off')cx.clearRect(0,0,W,H);
+    const t=document.getElementById('fxBtn');if(t)t.querySelector('span').textContent=lab();
+    kick();
+  }
+  function btn(){
+    const box=document.querySelector('.tb-tools');if(!box||document.getElementById('fxBtn'))return;
+    const b=document.createElement('button');b.type='button';b.id='fxBtn';b.className='tb-tool';
+    b.innerHTML='<i aria-hidden="true">🌌</i><span></span>';
+    b.onclick=(e)=>{e.stopPropagation();const o=['calm','full','off'];mode=o[(o.indexOf(mode)+1)%3];try{localStorage.setItem(KEY,mode);}catch(x){}apply();};
+    box.append(b);
+  }
+  btn();apply();
+})();
 </script>
 </body>
 </html>
